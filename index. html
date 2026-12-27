@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sina.forex | آموزش حرفه‌ای بازارهای مالی</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f5c542'/%3E%3Cstop offset='100%25' stop-color='%23d4a017'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='12' fill='url(%23g)'/%3E%3Cpath d='M33 16 C 33 13, 30 12, 26 12 C 21 12, 17 15, 17 18.5 C 17 22, 20.5 23.5, 24.5 24.5 C 28.5 25.5, 31.5 27, 31.5 30.5 C 31.5 34, 28 36, 24 36 C 19.5 36, 15.5 34, 14.5 31.5' stroke='%230a0e17' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script>
+  if(location.hash === '#admin') document.documentElement.classList.add('admin-mode');
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#070a12;--card:#111827;--card2:#161f33;
+  --border:rgba(255,255,255,.07);
+  --gold:#f5c542;--gold2:#d4a017;
+  --green:#00d4aa;--red:#ff4757;--blue:#3b82f6;--purple:#8b5cf6;
+  --text:#e5e7eb;--muted:#8b95a8;
+  --font:'Vazirmatn',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img,video{max-width:100%;display:block;}
+button{font-family:var(--font);cursor:pointer;}
+.container{width:min(1180px,92%);margin-inline:auto;}
+
+/* View router */
+html.admin-mode #mainView{display:none;}
+html:not(.admin-mode) #adminView{display:none;}
+#adminView{padding:20px;min-height:100vh;}
+#adminView .container{max-width:1200px;padding:0;}
+
+/* ===== Ticker ===== */
+.ticker-bar{background:#050810;border-bottom:1px solid var(--border);height:46px;overflow:hidden;}
+.ticker-bar .tradingview-widget-container{height:46px !important;}
+
+/* ===== Navbar ===== */
+.navbar{position:sticky;top:0;z-index:200;background:rgba(7,10,18,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-text{font-weight:900;font-size:1.25rem;letter-spacing:-.5px;}
+.logo-text span:first-child{color:var(--text);}
+.logo-text span:last-child{color:var(--gold);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{padding:9px 14px;border-radius:9px;font-size:.92rem;color:var(--muted);transition:.2s;font-weight:500;}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.social-header{display:flex;gap:6px;align-items:center;}
+.social-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.25s;}
+.social-icon:hover{color:var(--gold);border-color:var(--gold);background:rgba(245,197,66,.08);transform:translateY(-2px);}
+.social-icon svg{width:18px;height:18px;}
+.nav-cta{padding:10px 18px;border-radius:10px;font-weight:700;font-size:.88rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;transition:.25s;box-shadow:0 6px 22px rgba(245,197,66,.28);border:0;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(245,197,66,.42);}
+.nav-login{padding:10px 16px;border-radius:10px;font-weight:600;font-size:.88rem;background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border);transition:.2s;font-family:var(--font);}
+.nav-login:hover{border-color:var(--gold);color:var(--gold);}
+.nav-login.hide{display:none;}
+.burger{display:none;font-size:1.6rem;color:var(--gold);background:none;border:0;padding:6px;}
+.user-chip{display:none;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:100px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.3);font-size:.85rem;font-weight:600;font-family:var(--font);color:var(--text);}
+.user-chip .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;color:#0a0e17;font-weight:900;font-size:.9rem;}
+.user-chip.logged-in{display:inline-flex;}
+
+/* Mobile menu */
+.mobile-menu{position:fixed;inset:72px 0 auto 0;background:rgba(7,10,18,.98);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:20px;transform:translateY(-120%);transition:.35s cubic-bezier(.5,0,.2,1);z-index:199;}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{display:block;padding:14px 16px;border-radius:10px;color:var(--text);font-weight:600;margin-bottom:6px;transition:.2s;}
+.mobile-menu a:hover{background:rgba(245,197,66,.08);color:var(--gold);}
+.mobile-menu .mm-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;text-align:center;margin-top:10px;}
+
+/* ===== Hero ===== */
+.hero{position:relative;padding:110px 0 90px;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(600px 400px at 82% 12%,rgba(245,197,66,.16),transparent 65%),radial-gradient(700px 500px at 12% 88%,rgba(0,212,170,.10),transparent 65%);}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 78%);}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:rgba(245,197,66,.09);border:1px solid rgba(245,197,66,.28);color:var(--gold);font-size:.82rem;font-weight:600;margin-bottom:22px;}
+.hero h1{font-size:clamp(2rem,4.6vw,3.35rem);font-weight:900;line-height:1.25;margin-bottom:20px;letter-spacing:-.5px;}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold),#ffdf7e,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero p{color:var(--muted);font-size:1.05rem;max-width:540px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+.btn{padding:14px 28px;border-radius:12px;font-weight:700;font-size:.95rem;border:0;transition:.25s;display:inline-flex;align-items:center;gap:8px;font-family:var(--font);cursor:pointer;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;box-shadow:0 8px 28px rgba(245,197,66,.3);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(245,197,66,.45);}
+.btn-ghost{background:rgba(255,255,255,.04);color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.btn-sm{padding:10px 18px;font-size:.85rem;}
+.trust{display:flex;gap:28px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--muted);}
+.trust-item b{color:var(--text);font-size:1.05rem;}
+.trust-icon{width:34px;height:34px;border-radius:9px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.25);display:grid;place-items:center;color:var(--gold);font-size:1rem;}
+.hero-card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:22px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);position:relative;overflow:hidden;}
+.hero-card::before{content:'';position:absolute;top:-60px;left:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.25),transparent 70%);}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.card-title{font-weight:700;font-size:.95rem;}
+.live-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:100px;font-size:.75rem;font-weight:600;background:rgba(0,212,170,.12);color:var(--green);border:1px solid rgba(0,212,170,.3);}
+.live-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.3);}}
+.mini-chart{height:150px;margin:8px 0 16px;}
+.mini-chart svg{width:100%;height:100%;}
+.price-row{display:flex;justify-content:space-between;align-items:baseline;}
+.price-now{font-size:1.9rem;font-weight:900;color:var(--gold);letter-spacing:-1px;}
+.price-change{color:var(--green);font-weight:700;font-size:.9rem;}
+
+/* ===== Sections ===== */
+section{padding:90px 0;}
+.section-head{text-align:center;margin-bottom:52px;}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-bottom:14px;letter-spacing:-.5px;}
+.section-head p{color:var(--muted);max-width:600px;margin-inline:auto;}
+
+/* ===== Chart ===== */
+.chart-wrap{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:22px;padding:22px;position:relative;box-shadow:0 30px 60px -25px rgba(0,0,0,.7);}
+.chart-badges{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.badge{padding:6px 14px;border-radius:8px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);}
+.badge.live{background:rgba(0,212,170,.1);color:var(--green);border-color:rgba(0,212,170,.3);}
+#goldChart{min-height:520px;border-radius:14px;overflow:hidden;}
+
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;transition:.3s;}
+.stat:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.35);}
+.stat-num{font-size:2.3rem;font-weight:900;color:var(--gold);letter-spacing:-1px;line-height:1.1;}
+.stat-label{color:var(--muted);font-size:.88rem;margin-top:6px;}
+
+/* ===== Courses ===== */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.course{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:30px;position:relative;transition:.3s;display:flex;flex-direction:column;}
+.course:hover{transform:translateY(-6px);border-color:rgba(245,197,66,.35);}
+.course.featured{border-color:rgba(245,197,66,.4);box-shadow:0 0 40px -10px rgba(245,197,66,.25);}
+.course.owned{border-color:rgba(0,212,170,.45);box-shadow:0 0 40px -10px rgba(0,212,170,.2);}
+.course-tag{position:absolute;top:-12px;right:26px;padding:4px 14px;border-radius:100px;font-size:.74rem;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;}
+.course-tag.owned-tag{background:linear-gradient(135deg,var(--green),#00a88a);color:#04150f;}
+.course-icon{width:52px;height:52px;border-radius:13px;margin-bottom:18px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.25);display:grid;place-items:center;font-size:1.5rem;color:var(--gold);}
+.course h3{font-size:1.2rem;font-weight:800;margin-bottom:10px;}
+.course p{color:var(--muted);font-size:.9rem;margin-bottom:18px;flex:1;}
+.course ul{list-style:none;margin-bottom:22px;}
+.course li{color:var(--muted);font-size:.86rem;padding:5px 0;display:flex;align-items:center;gap:8px;}
+.course li::before{content:'✓';color:var(--green);font-weight:900;}
+.course-foot{display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;}
+.price{font-weight:900;font-size:1.15rem;color:var(--gold);}
+.price small{color:var(--muted);font-weight:400;font-size:.75rem;}
+.course .buy{width:100%;justify-content:center;margin-top:14px;}
+
+/* ===== Video tabs ===== */
+.video-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px;}
+.video-tab{padding:11px 20px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-family:var(--font);font-size:.88rem;font-weight:600;cursor:pointer;transition:.25s;}
+.video-tab:hover{color:var(--text);border-color:rgba(245,197,66,.4);background:rgba(245,197,66,.06);}
+.video-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;border-color:var(--gold);box-shadow:0 6px 20px rgba(245,197,66,.35);transform:translateY(-1px);}
+
+/* ===== Video grid (shared) ===== */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.video-card{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.3s;}
+.video-card:hover{border-color:rgba(245,197,66,.35);transform:translateY(-4px);box-shadow:0 20px 40px -15px rgba(0,0,0,.6);}
+.video-thumb{background:#000;aspect-ratio:16/9;position:relative;overflow:hidden;}
+.video-thumb video{width:100%;height:100%;object-fit:cover;cursor:pointer;}
+.video-cat-badge{position:absolute;top:10px;right:10px;padding:5px 12px;border-radius:100px;font-size:.72rem;font-weight:700;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);color:var(--gold);border:1px solid rgba(245,197,66,.45);z-index:2;}
+.video-play-overlay{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s;pointer-events:none;z-index:1;}
+.video-card:hover .video-play-overlay{opacity:1;}
+.play-circle{width:64px;height:64px;border-radius:50%;background:rgba(245,197,66,.95);display:grid;place-items:center;box-shadow:0 8px 30px rgba(245,197,66,.5);transform:scale(.85);transition:.25s;}
+.video-card:hover .play-circle{transform:scale(1);}
+.play-circle::after{content:'';width:0;height:0;border-left:18px solid #0a0e17;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px;}
+.video-info{padding:14px;}
+.video-info h4{font-size:.9rem;font-weight:700;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.video-info p{color:var(--muted);font-size:.78rem;margin-bottom:8px;}
+.video-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);padding-top:10px;border-top:1px solid var(--border);}
+.empty-state{text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed var(--border);border-radius:16px;grid-column:1/-1;}
+.empty-state .emoji{font-size:2rem;margin-bottom:8px;opacity:.5;}
+
+/* ===== Dashboard ===== */
+.dashboard{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid rgba(0,212,170,.3);border-radius:22px;padding:36px;box-shadow:0 0 60px -20px rgba(0,212,170,.3);}
+.dash-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.dash-user{display:flex;align-items:center;gap:14px;}
+.dash-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;color:#0a0e17;font-weight:900;font-size:1.4rem;}
+.dash-user h3{font-size:1.15rem;font-weight:800;}
+.dash-user p{color:var(--muted);font-size:.85rem;}
+.logout-btn{background:rgba(255,71,87,.1);color:var(--red);border:1px solid rgba(255,71,87,.3);padding:10px 18px;border-radius:10px;font-size:.85rem;font-weight:600;transition:.2s;font-family:var(--font);}
+.logout-btn:hover{background:rgba(255,71,87,.2);}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.dash-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:20px;}
+.dash-card h4{font-size:.95rem;color:var(--gold);margin-bottom:14px;font-weight:700;}
+.dash-card ul{list-style:none;}
+.dash-card li{padding:9px 0;color:var(--muted);font-size:.88rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;}
+.dash-card li:last-child{border-bottom:0;}
+.dash-card li span:last-child{color:var(--green);font-weight:600;}
+.dash-empty{color:var(--muted);font-size:.85rem;font-style:italic;}
+
+/* ===== About ===== */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+.about-avatar{aspect-ratio:1/1.1;border-radius:22px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);position:relative;overflow:hidden;display:grid;place-items:center;}
+.about-avatar::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(245,197,66,.2),transparent 60%);}
+.about-avatar .emoji{font-size:6rem;position:relative;z-index:1;}
+.about-text h2{font-size:1.9rem;font-weight:900;margin-bottom:18px;}
+.about-text p{color:var(--muted);margin-bottom:16px;}
+.about-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;}
+.about-badges span{padding:7px 14px;border-radius:100px;font-size:.82rem;background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.25);color:var(--gold);font-weight:600;}
+.social-follow{margin-top:24px;padding-top:24px;border-top:1px solid var(--border);}
+.social-follow p{color:var(--muted);font-size:.88rem;margin-bottom:14px;font-weight:500;}
+.social-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.social-btn{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:11px;font-weight:700;font-size:.86rem;transition:.25s;}
+.social-btn:hover{transform:translateY(-2px);}
+.social-btn.ig{background:linear-gradient(135deg,rgba(225,48,108,.15),rgba(131,58,180,.15));border:1px solid rgba(225,48,108,.35);color:#e91e63;}
+.social-btn.ig:hover{box-shadow:0 8px 20px rgba(225,48,108,.25);}
+.social-btn.tg{background:linear-gradient(135deg,rgba(0,136,204,.15),rgba(0,102,153,.15));border:1px solid rgba(0,136,204,.35);color:#29b6f6;}
+.social-btn.tg:hover{box-shadow:0 8px 20px rgba(0,136,204,.25);}
+.social-btn.yt{background:linear-gradient(135deg,rgba(255,0,0,.12),rgba(204,0,0,.12));border:1px solid rgba(255,0,0,.3);color:#ff4444;}
+.social-btn.yt:hover{box-shadow:0 8px 20px rgba(255,0,0,.25);}
+
+/* ===== Contact ===== */
+.contact-box{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:22px;padding:44px;max-width:680px;margin-inline:auto;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:7px;}
+.form-group input,.form-group textarea{width:100%;padding:13px 16px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--text);font-family:var(--font);font-size:.92rem;transition:.2s;}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--gold);background:rgba(245,197,66,.04);}
+.form-group textarea{resize:vertical;min-height:110px;}
+
+/* ===== Footer ===== */
+footer{background:#050810;border-top:1px solid var(--border);padding:52px 0 28px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-col h4{font-size:.95rem;margin-bottom:16px;font-weight:700;}
+.footer-col a,.footer-col p{display:block;color:var(--muted);font-size:.88rem;padding:5px 0;transition:.2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.82rem;}
+.socials{display:flex;gap:10px;}
+.socials a{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:grid;place-items:center;transition:.2s;}
+.socials a:hover{background:rgba(245,197,66,.1);border-color:var(--gold);color:var(--gold);}
+
+/* ===== Modal ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:999;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:22px;padding:36px;max-width:440px;width:100%;position:relative;box-shadow:0 40px 80px -20px rgba(0,0,0,.9);animation:pop .3s cubic-bezier(.5,1.6,.4,1);}
+@keyframes pop{0%{transform:scale(.9);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.modal-close{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.05);border:0;color:var(--muted);width:32px;height:32px;border-radius:9px;font-size:1.1rem;}
+.modal-close:hover{background:rgba(255,71,87,.15);color:var(--red);}
+.modal h3{font-size:1.3rem;font-weight:800;margin-bottom:8px;text-align:center;}
+.modal .sub{color:var(--muted);font-size:.88rem;text-align:center;margin-bottom:24px;}
+.modal-tabs{display:flex;gap:6px;background:rgba(255,255,255,.04);padding:5px;border-radius:11px;margin-bottom:22px;}
+.modal-tabs button{flex:1;padding:9px;border:0;background:transparent;color:var(--muted);border-radius:8px;font-weight:600;font-size:.88rem;transition:.2s;font-family:var(--font);}
+.modal-tabs button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;}
+.modal .btn-gold{width:100%;justify-content:center;margin-top:8px;}
+.error-msg{color:var(--red);font-size:.82rem;text-align:center;margin-top:10px;min-height:18px;}
+
+/* ===== Toast (shared) ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120%);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;padding:14px 26px;border-radius:12px;font-weight:700;font-size:.92rem;box-shadow:0 14px 40px rgba(245,197,66,.5);z-index:2000;transition:.4s cubic-bezier(.5,1.6,.4,1);max-width:90%;text-align:center;}
+.toast.show{transform:translate(-50%,0);}
+.toast.err{background:linear-gradient(135deg,var(--red),#c42b3a);color:#fff;}
+
+/* ===== Payment ===== */
+.pay-box{text-align:center;}
+.pay-amount{font-size:2rem;font-weight:900;color:var(--gold);margin:14px 0;}
+.pay-desc{color:var(--muted);font-size:.88rem;margin-bottom:22px;}
+.pay-spinner{width:50px;height:50px;border:4px solid rgba(245,197,66,.2);border-top-color:var(--gold);border-radius:50%;margin:20px auto;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ===== ADMIN VIEW styles ===== */
+.admin-header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#111827;border-radius:16px;border:1px solid rgba(255,255,255,.07);margin-bottom:24px;}
+.admin-header .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem;}
+.admin-header .logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f5c542,#d4a017);display:grid;place-items:center;color:#0a0e17;font-weight:900;}
+.admin-header .logo div:last-child span{color:#f5c542;}
+.admin-header a{padding:8px 14px;border-radius:9px;color:#8b95a8;text-decoration:none;font-size:.85rem;transition:.2s;}
+.admin-header a:hover{color:#fff;background:rgba(255,255,255,.05);}
+.admin-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.admin-tab{padding:12px 22px;border-radius:12px;background:#111827;border:1px solid rgba(255,255,255,.07);color:#8b95a8;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;}
+.admin-tab:hover{color:#fff;border-color:rgba(245,197,66,.4);}
+.admin-tab.active{background:linear-gradient(135deg,#f5c542,#d4a017);color:#0a0e17;border-color:#f5c542;box-shadow:0 6px 20px rgba(245,197,66,.35);}
+.admin-tab .count{display:inline-block;padding:2px 8px;border-radius:100px;font-size:.75rem;background:rgba(255,255,255,.1);margin-left:8px;font-weight:700;}
+.admin-tab.active .count{background:rgba(0,0,0,.2);}
+.upload-zone{border:2px dashed rgba(245,197,66,.3);border-radius:16px;padding:30px 20px;text-align:center;background:rgba(245,197,66,.03);cursor:pointer;transition:.3s;margin-bottom:24px;}
+.upload-zone:hover,.upload-zone.drag{border-color:#f5c542;background:rgba(245,197,66,.08);}
+.upload-zone .up-icon{width:56px;height:56px;border-radius:14px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.3);display:inline-grid;place-items:center;font-size:1.6rem;color:#f5c542;margin-bottom:10px;}
+.upload-zone h3{font-size:1rem;margin-bottom:4px;}
+.upload-zone p{color:#8b95a8;font-size:.82rem;}
+.upload-progress{background:#111827;border:1px solid #f5c542;border-radius:12px;padding:16px 20px;margin-bottom:20px;display:none;}
+.upload-progress.show{display:block;}
+.up-head{display:flex;justify-content:space-between;margin-bottom:10px;font-size:.88rem;}
+.up-bar{height:8px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden;}
+.up-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#f5c542,#d4a017);transition:width .3s;border-radius:100px;}
+.admin-video-actions{display:flex;gap:6px;margin-top:8px;}
+.admin-video-actions button{flex:1;padding:7px 10px;border-radius:8px;border:1px solid rgba(255,71,87,.25);background:rgba(255,71,87,.08);color:#ff4757;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:600;transition:.2s;}
+.admin-video-actions button:hover{background:rgba(255,71,87,.2);}
+.admin-empty{text-align:center;padding:50px 20px;color:#8b95a8;grid-column:1/-1;border:1px dashed rgba(255,255,255,.07);border-radius:16px;}
+.admin-empty .emoji{font-size:2.2rem;margin-bottom:10px;opacity:.5;}
+body.admin-mode{background:#070a12;padding:0;}
+
+/* ===== Responsive ===== */
+@media(max-width:960px){
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:40px;}
+  .courses{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .burger{display:block;}
+  .social-header{display:none;}
+  .dash-grid{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:64px 0;}
+  .contact-box{padding:26px;}
+  .modal{padding:26px;}
+  .nav-login{display:none;}
+  .user-chip{padding:4px 10px 4px 4px;font-size:.78rem;}
+  #adminView{padding:14px;}
+  .admin-header{padding:14px 16px;}
+  .admin-tab{padding:10px 14px;font-size:.85rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== MAIN VIEW ========== -->
+<div id="mainView">
+
+<!-- Ticker -->
+<div class="ticker-bar">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"OANDA:XAUUSD","title":"طلا"},{"proName":"FX:EURUSD","title":"یورو/دلار"},{"proName":"BITSTAMP:BTCUSD","title":"بیت‌کوین"},{"proName":"BITSTAMP:ETHUSD","title":"اتریوم"},{"proName":"OANDA:XAGUSD","title":"نقره"},{"proName":"TVC:DXY","title":"شاخص دلار"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"fa_IR"}
+    </script>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span style="width:42px;height:42px;display:block;">
+        <svg viewBox="0 0 48 48" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5c542"/><stop offset="100%" stop-color="#d4a017"/></linearGradient></defs>
+          <rect width="48" height="48" rx="12" fill="url(#logoG)"/>
+          <path d="M33 16 C 33 13, 30 12, 26 12 C 21 12, 17 15, 17 18.5 C 17 22, 20.5 23.5, 24.5 24.5 C 28.5 25.5, 31.5 27, 31.5 30.5 C 31.5 34, 28 36, 24 36 C 19.5 36, 15.5 34, 14.5 31.5" stroke="#0a0e17" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo-text"><span>sina</span><span>.forex</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#chart">نمودار</a>
+      <a href="#courses">دوره‌ها</a>
+      <a href="#videos">ویدیوها</a>
+      <a href="#about">درباره من</a>
+      <a href="#contact">تماس</a>
+    </div>
+    <div class="nav-right">
+      <div class="social-header">
+        <a href="https://instagram.com/sina.forex" target="_blank" class="social-icon" title="اینستاگرام @sina.forex">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+        </a>
+        <a href="https://t.me/sina_forex" target="_blank" class="social-icon" title="تلگرام @sina_forex">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M21 4L2 11L9 14L11 21L15 15L21 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14L21 4" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+      </div>
+      <button class="nav-login" id="navLogin">ورود / ثبت‌نام</button>
+      <button class="user-chip" id="userChip" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">
+        <span class="avatar" id="userAvatar">S</span>
+        <span id="userName">کاربر</span>
+      </button>
+      <a href="#courses" class="nav-cta">شروع</a>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#chart">📊 نمودار زنده</a>
+  <a href="#courses">📚 دوره‌ها</a>
+  <a href="#videos">🎬 ویدیوها</a>
+  <a href="#about">ℹ️ درباره من</a>
+  <a href="#contact">📞 تماس</a>
+  <a href="#courses" class="mm-cta">شروع یادگیری</a>
+</div>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">🚀 معامله‌گری حرفه‌ای در بازارهای مالی</div>
+      <h1>به دنیای <em>ترید حرفه‌ای</em><br>و سود پایدار خوش آمدید</h1>
+      <p>با ۲ سال تجربه در بازار طلا، فارکس و کریپتو، مسیر یادگیری را از صفر تا حرفه‌ای همراه شما هستم.</p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn btn-gold">مشاهده دوره‌ها</a>
+        <a href="#chart" class="btn btn-ghost">📊 نمودار زنده طلا</a>
+      </div>
+      <div class="trust">
+        <div class="trust-item"><div class="trust-icon">👨‍🎓</div><div><b>+۶۸</b><br>دانشجو</div></div>
+        <div class="trust-item"><div class="trust-icon">📈</div><div><b>۲ سال</b><br>تجربه بازار</div></div>
+        <div class="trust-item"><div class="trust-icon">⭐</div><div><b>۴.۹ / ۵</b><br>رضایت دانشجو</div></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="card-head">
+        <div class="card-title">طلا / دلار — XAUUSD</div>
+        <div class="live-badge"><span class="dot"></span>زنده</div>
+      </div>
+      <div class="mini-chart">
+        <svg viewBox="0 0 400 150" preserveAspectRatio="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5c542" stop-opacity=".35"/><stop offset="100%" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,110 L40,95 L80,105 L120,75 L160,88 L200,60 L240,70 L280,45 L320,55 L360,28 L400,35 L400,150 L0,150 Z" fill="url(#g)"/>
+          <path d="M0,110 L40,95 L80,105 L120,75 L160,88 L200,60 L240,70 L280,45 L320,55 L360,28 L400,35" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="price-row">
+        <div class="price-now" id="goldPrice">$۲,۳۸۵</div>
+        <div class="price-change">▲ +۱.۲۴٪ امروز</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Chart -->
+<section id="chart">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">بازار زنده</div>
+      <h2>نمودار لحظه‌ای طلا</h2>
+      <p>قیمت XAU/USD را به‌صورت زنده و آنلاین دنبال کنید</p>
+    </div>
+    <div class="chart-wrap">
+      <div class="chart-badges">
+        <div class="badge live">● زنده</div>
+        <div class="badge">XAUUSD</div>
+        <div class="badge">تایم‌فریم: روزانه</div>
+      </div>
+      <div id="goldChart"><div id="tradingview_gold"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section>
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><div class="stat-num" data-count="68">۰</div><div class="stat-label">دانشجوی فعال</div></div>
+      <div class="stat"><div class="stat-num" data-count="45">۰</div><div class="stat-label">ویدیوی آموزشی</div></div>
+      <div class="stat"><div class="stat-num" data-count="2">۰</div><div class="stat-label">سال تجربه</div></div>
+      <div class="stat"><div class="stat-num" data-count="96" data-suffix="٪">۰</div><div class="stat-label">رضایت دانشجو</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">📚 مسیر یادگیری</div>
+      <h2>دوره‌های آموزشی</h2>
+      <p>از مبتدی تا پیشرفته — هر آنچه برای ترید حرفه‌ای لازم داری</p>
+    </div>
+    <div class="courses" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- Dashboard -->
+<section id="dashboard" style="display:none;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">👤 پنل کاربری</div>
+      <h2>داشبورد شما</h2>
+      <p>دوره‌های خود را مدیریت کنید</p>
+    </div>
+    <div class="dashboard">
+      <div class="dash-head">
+        <div class="dash-user">
+          <div class="dash-avatar" id="dashAvatar">S</div>
+          <div>
+            <h3 id="dashName">کاربر</h3>
+            <p id="dashEmail">email@example.com</p>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">خروج از حساب</button>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h4>🎓 دوره‌های من</h4>
+          <ul id="dashCourses"><li class="dash-empty">هنوز دوره‌ای خریداری نکردی</li></ul>
+        </div>
+        <div class="dash-card">
+          <h4>🎬 ویدیوهای من</h4>
+          <ul id="dashVideos"><li class="dash-empty">هنوز ویدیویی آپلود نکردی</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Videos -->
+<section id="videos">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">🎬 کتابخانه ویدیویی</div>
+      <h2>ویدیوهای آموزشی</h2>
+      <p>ویدیوهای آموزشی دسته‌بندی‌شده را تماشا کنید</p>
+    </div>
+    <div class="video-tabs" id="videoTabs">
+      <button class="video-tab active" data-cat="all">🎬 همه</button>
+      <button class="video-tab" data-cat="technical">📈 تحلیل تکنیکال</button>
+      <button class="video-tab" data-cat="psychology">🧠 روانشناسی</button>
+      <button class="video-tab" data-cat="priceaction">🎯 پرایس اکشن</button>
+      <button class="video-tab" data-cat="strategy">♟️ استراتژی‌ها</button>
+    </div>
+    <div class="video-grid" id="siteVideoGrid">
+      <div class="empty-state"><div class="emoji">🎬</div><div>در حال بارگذاری ویدیوها...</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-avatar"><div class="emoji">👨‍💼</div></div>
+    <div class="about-text">
+      <div class="eyebrow">درباره من</div>
+      <h2>sina.forex — تریدر با ۲ سال تجربه</h2>
+      <p>سلام! من <b style="color:var(--gold);">sina.forex</b> هستم، یک معامله‌گر در بازارهای مالی و ۲ سال است که در بازارهای طلا، فارکس و ارزهای دیجیتال فعالیت می‌کنم.</p>
+      <p>هدف من این است که تجربه‌ی واقعی و کاربردی خودم را در اختیار علاقه‌مندان قرار بدهم.</p>
+      <div class="about-badges">
+        <span>📈 پرایس اکشن</span>
+        <span>🥇 معامله‌گری طلا</span>
+        <span>🤖 ترید الگوریتمی</span>
+        <span>🧠 روانشناسی بازار</span>
+      </div>
+      <div class="social-follow">
+        <p>📢 من رو توی شبکه‌های اجتماعی دنبال کن:</p>
+        <div class="social-btns">
+          <a href="https://instagram.com/sina.forex" target="_blank" class="social-btn ig">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+            @sina.forex
+          </a>
+          <a href="https://t.me/sina_forex" target="_blank" class="social-btn tg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 4L2 11L9 14L11 21L15 15L21 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14L21 4" stroke="currentColor" stroke-width="2"/></svg>
+            @sina_forex
+          </a>
+          <a href="https://youtube.com/@sina.forex" target="_blank" class="social-btn yt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+            @sina.forex
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">📞 ارتباط با من</div>
+      <h2>سؤالی داری؟ پیام بده</h2>
+      <p>تا ۲۴ ساعت آینده پاسخ می‌دم</p>
+    </div>
+    <form class="contact-box" onsubmit="event.preventDefault(); showToast('پیام شما ارسال شد ✅'); this.reset();">
+      <div class="form-row">
+        <div class="form-group"><label>نام و نام خانوادگی</label><input type="text" required placeholder="مثلاً علی محمدی"></div>
+        <div class="form-group"><label>شماره تماس</label><input type="tel" required placeholder="۰۹۱۲..."></div>
+      </div>
+      <div class="form-group"><label>ایمیل</label><input type="email" required placeholder="you@example.com"></div>
+      <div class="form-group"><label>پیام شما</label><textarea required placeholder="سؤال یا درخواستت رو بنویس..."></textarea></div>
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">ارسال پیام</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="margin-bottom:14px;">
+          <span style="width:38px;height:38px;display:block;">
+            <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs><linearGradient id="logoGF" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5c542"/><stop offset="100%" stop-color="#d4a017"/></linearGradient></defs>
+              <rect width="48" height="48" rx="12" fill="url(#logoGF)"/>
+              <path d="M33 16 C 33 13, 30 12, 26 12 C 21 12, 17 15, 17 18.5 C 17 22, 20.5 23.5, 24.5 24.5 C 28.5 25.5, 31.5 27, 31.5 30.5 C 31.5 34, 28 36, 24 36 C 19.5 36, 15.5 34, 14.5 31.5" stroke="#0a0e17" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="logo-text"><span>sina</span><span>.forex</span></span>
+        </div>
+        <p style="color:var(--muted);font-size:.88rem;">آموزش حرفه‌ای ترید در بازارهای مالی.</p>
+      </div>
+      <div class="footer-col">
+        <h4>لینک‌های سریع</h4>
+        <a href="#chart">نمودار زنده</a>
+        <a href="#courses">دوره‌ها</a>
+        <a href="#videos">ویدیوها</a>
+        <a href="#about">درباره من</a>
+      </div>
+      <div class="footer-col">
+        <h4>دوره‌ها</h4>
+        <a href="#courses">دوره مبتدی</a>
+        <a href="#courses">دوره متوسط</a>
+        <a href="#courses">دوره پیشرفته</a>
+        <a href="#courses">منتورینگ خصوصی</a>
+      </div>
+      <div class="footer-col">
+        <h4>تماس با ما</h4>
+        <p>📧 sina.forex@example.com</p>
+        <p>📱 ۰۹۱۲-۰۰۰-۰۰۰۰</p>
+        <p>📍 تهران، ایران</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© ۱۴۰۳ sina.forex — تمامی حقوق محفوظ است.</div>
+      <div class="socials">
+        <a href="https://instagram.com/sina.forex" target="_blank" title="اینستاگرام @sina.forex">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+        </a>
+        <a href="https://t.me/sina_forex" target="_blank" title="تلگرام @sina_forex">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 4L2 11L9 14L11 21L15 15L21 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 14L21 4" stroke="currentColor" stroke-width="2"/></svg>
+        </a>
+        <a href="https://youtube.com/@sina.forex" target="_blank" title="یوتیوب @sina.forex">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="2"/><polygon points="10,9 16,12 10,15" fill="currentColor"/></svg>
+        </a>
+        <a href="https://x.com/sina_forex" target="_blank" title="توییتر @sina_forex">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <h3 id="authTitle">ورود به حساب</h3>
+    <p class="sub" id="authSub">خوش آمدی! وارد شو</p>
+    <div class="modal-tabs">
+      <button class="active" data-tab="login" id="tabLogin">ورود</button>
+      <button data-tab="register" id="tabRegister">ثبت‌نام</button>
+    </div>
+    <form id="authForm">
+      <div class="form-group" id="nameGroup" style="display:none;">
+        <label>نام و نام خانوادگی</label>
+        <input type="text" id="authName" placeholder="مثلاً علی محمدی">
+      </div>
+      <div class="form-group">
+        <label>ایمیل</label>
+        <input type="email" id="authEmail" required placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="authPass" required placeholder="حداقل ۶ کاراکتر">
+      </div>
+      <button type="submit" class="btn btn-gold" id="authSubmit">ورود</button>
+      <div class="error-msg" id="authErr"></div>
+    </form>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payModal')">✕</button>
+    <div class="pay-box" id="payContent">
+      <h3>پرداخت دوره</h3>
+      <p class="sub" id="payCourseName">دوره متوسط</p>
+      <div class="pay-amount" id="payAmount">۵,۹۰۰,۰۰۰ تومان</div>
+      <p class="pay-desc">با کلیک روی دکمه زیر به درگاه پرداخت منتقل می‌شوی</p>
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" id="payNow">پرداخت امن</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /mainView -->
+
+<!-- ========== ADMIN VIEW ========== -->
+<div id="adminView">
+  <div class="container">
+
+    <div class="admin-header">
+      <div class="logo">
+        <div class="logo-mark">S</div>
+        <div>sina<span>.forex</span></div>
+      </div>
+      <a href="#">👁️ مشاهده سایت</a>
+    </div>
+
+    <div class="admin-tabs" id="adminTabs"></div>
+
+    <div class="upload-zone" id="uploadZone">
+      <div class="up-icon">⬆️</div>
+      <h3 id="uploadTitle">ویدیو را اینجا رها کن یا کلیک کن</h3>
+      <p>فرمت‌های MP4، WebM، MOV — می‌تونی چندتا هم‌زمان انتخاب کنی</p>
+      <input type="file" id="fileInput" accept="video/*" hidden multiple>
+    </div>
+
+    <div class="upload-progress" id="progress">
+      <div class="up-head">
+        <span id="progressName">در حال آپلود...</span>
+        <span id="progressPercent">۰٪</span>
+      </div>
+      <div class="up-bar"><div class="up-bar-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="video-grid" id="adminVideoGrid"></div>
+
+  </div>
+</div>
+
+<!-- Shared Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+/* ========== Utility ========== */
+const $ = id => document.getElementById(id);
+const fmtFa = n => Number(n).toLocaleString('fa-IR');
+function showToast(msg, isErrOrType=false){
+  const t = $('toast');
+  const isErr = isErrOrType === true || isErrOrType === 'err';
+  t.textContent = msg;
+  t.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function closeModal(id){ $(id).classList.remove('show'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('show'); });
+});
+
+/* ========== TradingView Chart ========== */
+window.addEventListener('load', () => {
+  if(typeof TradingView !== 'undefined' && $('tradingview_gold')){
+    new TradingView.widget({
+      width:"100%", height:520, symbol:"OANDA:XAUUSD", interval:"D",
+      timezone:"Asia/Tehran", theme:"dark", style:"1", locale:"fa_IR",
+      toolbar_bg:"#0d1220", enable_publishing:false, hide_side_toolbar:false,
+      allow_symbol_change:true, container_id:"tradingview_gold",
+      backgroundColor:"#0d1220", gridColor:"rgba(255,255,255,0.04)"
+    });
+  }
+});
+
+/* ========== Stats Counter ========== */
+const counters = document.querySelectorAll('.stat-num');
+const animateCount = el => {
+  const target = +el.dataset.count, suffix = el.dataset.suffix || '', dur = 1400;
+  const start = performance.now();
+  const tick = now => {
+    const p = Math.min((now - start)/dur, 1);
+    const val = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = fmtFa(val) + suffix;
+    if(p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ animateCount(e.target); io.unobserve(e.target); } });
+}, { threshold: 0.4 });
+counters.forEach(c => io.observe(c));
+
+/* ========== Mobile Menu ========== */
+$('burger').addEventListener('click', () => $('mobileMenu').classList.toggle('open'));
+document.querySelectorAll('.mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => $('mobileMenu').classList.remove('open'));
+});
+
+/* ========== Auth System ========== */
+const DB = {
+  users: JSON.parse(localStorage.getItem('at_users') || '[]'),
+  current: JSON.parse(localStorage.getItem('at_current') || 'null'),
+  save(){
+    localStorage.setItem('at_users', JSON.stringify(this.users));
+    localStorage.setItem('at_current', JSON.stringify(this.current));
+  },
+  findUser(email){ return this.users.find(u => u.email === email.toLowerCase()); },
+  register(name, email, pass){
+    email = email.toLowerCase();
+    if(this.findUser(email)) throw new Error('این ایمیل قبلاً ثبت شده');
+    const user = { name, email, pass, courses: [], joined: Date.now() };
+    this.users.push(user);
+    this.current = user;
+    this.save();
+    return user;
+  },
+  login(email, pass){
+    email = email.toLowerCase();
+    const user = this.findUser(email);
+    if(!user) throw new Error('کاربری با این ایمیل یافت نشد');
+    if(user.pass !== pass) throw new Error('رمز عبور اشتباه است');
+    this.current = user;
+    this.save();
+    return user;
+  },
+  logout(){ this.current = null; this.save(); },
+  updateUser(user){
+    const idx = this.users.findIndex(u => u.email === user.email);
+    if(idx > -1) this.users[idx] = user;
+    this.current = user;
+    this.save();
+  }
+};
+
+function updateAuthUI(){
+  const user = DB.current;
+  if(user){
+    $('navLogin').classList.add('hide');
+    $('userChip').classList.add('logged-in');
+    $('userName').textContent = user.name.split(' ')[0];
+    $('userAvatar').textContent = user.name.charAt(0);
+    $('dashboard').style.display = 'block';
+    $('dashName').textContent = user.name;
+    $('dashEmail').textContent = user.email;
+    $('dashAvatar').textContent = user.name.charAt(0);
+    renderDashboard();
+  } else {
+    $('navLogin').classList.remove('hide');
+    $('userChip').classList.remove('logged-in');
+    $('dashboard').style.display = 'none';
+  }
+  renderCourses();
+}
+
+$('navLogin').addEventListener('click', () => {
+  $('authModal').classList.add('show');
+  switchAuthTab('login');
+});
+
+let authMode = 'login';
+function switchAuthTab(mode){
+  authMode = mode;
+  $('tabLogin').classList.toggle('active', mode === 'login');
+  $('tabRegister').classList.toggle('active', mode === 'register');
+  $('nameGroup').style.display = mode === 'register' ? 'block' : 'none';
+  $('authTitle').textContent = mode === 'login' ? 'ورود به حساب' : 'ثبت‌نام';
+  $('authSub').textContent = mode === 'login' ? 'خوش آمدی! وارد شو' : 'حساب جدید بساز';
+  $('authSubmit').textContent = mode === 'login' ? 'ورود' : 'ثبت‌نام';
+  $('authErr').textContent = '';
+}
+$('tabLogin').addEventListener('click', () => switchAuthTab('login'));
+$('tabRegister').addEventListener('click', () => switchAuthTab('register'));
+
+$('authForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('authName').value.trim();
+  const email = $('authEmail').value.trim();
+  const pass = $('authPass').value;
+  $('authErr').textContent = '';
+  try{
+    if(authMode === 'register'){
+      if(!name) throw new Error('نام را وارد کن');
+      if(pass.length < 6) throw new Error('رمز عبور حداقل ۶ کاراکتر باشد');
+      DB.register(name, email, pass);
+      showToast('ثبت‌نام موفق! 🎉');
+    } else {
+      DB.login(email, pass);
+      showToast('خوش آمدی! 👋');
+    }
+    closeModal('authModal');
+    $('authForm').reset();
+    updateAuthUI();
+  } catch(err){
+    $('authErr').textContent = err.message;
+  }
+});
+
+$('logoutBtn').addEventListener('click', () => {
+  DB.logout();
+  updateAuthUI();
+  showToast('از حساب خارج شدی');
+});
+
+/* ========== Courses ========== */
+const COURSES = [
+  { id:'beg', icon:'🌱', title:'دوره مبتدی', price:2900000,
+    desc:'شروع از صفر، آشنایی با بازارها، مفاهیم پایه و اولین معامله',
+    items:['آشنایی با فارکس و کریپتو','تحلیل تکنیکال مقدماتی','مدیریت ریسک پایه','ثبت‌نام در بروکر'], featured:false },
+  { id:'mid', icon:'📊', title:'دوره متوسط', price:5900000,
+    desc:'استراتژی‌های واقعی معامله‌گری، پرایس اکشن و روانشناسی بازار',
+    items:['پرایس اکشن حرفه‌ای','الگوهای کندلی پیشرفته','سیستم معاملاتی شخصی','ژورنال نویسی معاملات'], featured:true },
+  { id:'adv', icon:'🏆', title:'دوره پیشرفته', price:9900000,
+    desc:'معامله‌گری الگوریتمی، مدیریت پرتفوی و ساخت ربات معامله‌گر',
+    items:['معامله‌گری الگوریتمی','مدیریت پرتفوی حرفه‌ای','ساخت ربات ترید','منتورینگ خصوصی'], featured:false }
+];
+
+function renderCourses(){
+  const grid = $('coursesGrid');
+  grid.innerHTML = '';
+  const user = DB.current;
+  COURSES.forEach(c => {
+    const owned = user && user.courses.includes(c.id);
+    const card = document.createElement('div');
+    card.className = 'course' + (c.featured ? ' featured' : '') + (owned ? ' owned' : '');
+    card.innerHTML = `
+      ${c.featured && !owned ? '<div class="course-tag">پرفروش‌ترین</div>' : ''}
+      ${owned ? '<div class="course-tag owned-tag">✓ خریداری شده</div>' : ''}
+      <div class="course-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <div class="course-foot">
+        <div class="price">${fmtFa(c.price/1000000)} میلیون <small>تومان</small></div>
+      </div>
+      ${owned
+        ? '<button class="btn btn-ghost buy" disabled style="opacity:.6;cursor:default;">✓ در دوره‌های من</button>'
+        : `<button class="btn btn-gold buy" data-course="${c.id}">${user ? 'خرید دوره' : 'ثبت‌نام در دوره'}</button>`}
+    `;
+    grid.appendChild(card);
+  });
+  document.querySelectorAll('.buy').forEach(btn => {
+    if(btn.disabled) return;
+    btn.addEventListener('click', () => startPurchase(btn.dataset.course));
+  });
+}
+
+function startPurchase(courseId){
+  if(!DB.current){
+    showToast('اول وارد حساب کاربری شو', true);
+    $('authModal').classList.add('show');
+    return;
+  }
+  const c = COURSES.find(x => x.id === courseId);
+  $('payCourseName').textContent = c.title;
+  $('payAmount').textContent = fmtFa(c.price) + ' تومان';
+  $('payModal').classList.add('show');
+  $('payNow').onclick = () => simulatePayment(c);
+  $('payNow').disabled = false;
+  $('payNow').textContent = 'پرداخت امن';
+}
+
+function simulatePayment(course){
+  $('payNow').disabled = true;
+  $('payContent').innerHTML = `<h3>در حال پردازش...</h3><div class="pay-spinner"></div><p class="pay-desc">لطفاً صفحه را نبندید</p>`;
+  setTimeout(() => {
+    const user = DB.current;
+    if(!user.courses.includes(course.id)) user.courses.push(course.id);
+    DB.updateUser(user);
+    $('payModal').classList.remove('show');
+    $('payContent').innerHTML = `<h3>پرداخت دوره</h3><p class="sub" id="payCourseName">${course.title}</p><div class="pay-amount" id="payAmount">${fmtFa(course.price)} تومان</div><p class="pay-desc">با کلیک روی دکمه زیر به درگاه پرداخت منتقل می‌شوی</p><button class="btn btn-gold" style="width:100%;justify-content:center;" id="payNow">پرداخت امن</button>`;
+    showToast(`دوره «${course.title}» خریداری شد 🎉`);
+    updateAuthUI();
+  }, 2000);
+}
+
+function renderDashboard(){
+  const user = DB.current;
+  if(!user) return;
+  const cList = $('dashCourses');
+  if(user.courses.length === 0){
+    cList.innerHTML = '<li class="dash-empty">هنوز دوره‌ای خریداری نکردی</li>';
+  } else {
+    cList.innerHTML = user.courses.map(id => {
+      const c = COURSES.find(x => x.id === id);
+      return `<li><span>${c.icon} ${c.title}</span><span>✓ فعال</span></li>`;
+    }).join('');
+  }
+  updateDashVideos();
+}
+
+/* ========== SHARED IndexedDB (used by both views) ========== */
+const SHARED_DB = 'sina_forex_db';
+const SHARED_STORE = 'videos';
+const VIDEO_CATS = {
+  'technical':  { name:'تحلیل تکنیکال', icon:'📈' },
+  'psychology': { name:'روانشناسی',     icon:'🧠' },
+  'priceaction':{ name:'پرایس اکشن',    icon:'🎯' },
+  'strategy':   { name:'استراتژی‌ها',   icon:'♟️' }
+};
+
+function openSharedDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(SHARED_DB, 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if(!d.objectStoreNames.contains(SHARED_STORE)){
+        d.createObjectStore(SHARED_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function getAllVideos(){
+  return new Promise((resolve, reject) => {
+    openSharedDB().then(db => {
+      if(!db.objectStoreNames.contains(SHARED_STORE)){ resolve([]); return; }
+      const tx = db.transaction(SHARED_STORE, 'readonly');
+      const req = tx.objectStore(SHARED_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    }).catch(reject);
+  });
+}
+
+function addVideoDB(video){
+  return new Promise((resolve, reject) => {
+    openSharedDB().then(db => {
+      const tx = db.transaction(SHARED_STORE, 'readwrite');
+      tx.objectStore(SHARED_STORE).put(video);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    }).catch(reject);
+  });
+}
+
+function deleteVideoDB(id){
+  return new Promise((resolve, reject) => {
+    openSharedDB().then(db => {
+      const tx = db.transaction(SHARED_STORE, 'readwrite');
+      tx.objectStore(SHARED_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    }).catch(reject);
+  });
+}
+
+/* ========== MAIN SITE: Videos Display ========== */
+let siteVideos = [];
+let currentVideoFilter = 'all';
+let activeObjectUrls = [];
+
+function revokeOldUrls(){
+  activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+  activeObjectUrls = [];
+}
+
+function renderSiteVideos(){
+  const grid = $('siteVideoGrid');
+  if(!grid) return;
+  revokeOldUrls();
+  grid.innerHTML = '';
+
+  const filtered = siteVideos
+    .filter(v => currentVideoFilter === 'all' || v.category === currentVideoFilter)
+    .sort((a,b) => b.added - a.added);
+
+  if(filtered.length === 0){
+    const catName = currentVideoFilter === 'all' ? '' : (VIDEO_CATS[currentVideoFilter]?.name || '');
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">🎬</div>
+        <div style="font-weight:700;color:var(--text);margin-bottom:4px;">
+          ${currentVideoFilter === 'all' ? 'هنوز ویدیویی آپلود نشده' : `ویدیویی در «${catName}» نیست`}
+        </div>
+        <div style="font-size:.85rem;">ویدیوهای آموزشی به‌زودی اینجا نمایش داده می‌شن</div>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(v => {
+    const url = URL.createObjectURL(v.blob);
+    activeObjectUrls.push(url);
+    const cat = VIDEO_CATS[v.category] || { name:'عمومی', icon:'🎬' };
+
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.innerHTML = `
+      <div class="video-thumb">
+        <video src="${url}" preload="metadata" muted></video>
+        <div class="video-cat-badge">${cat.icon} ${cat.name}</div>
+        <div class="video-play-overlay"><div class="play-circle"></div></div>
+      </div>
+      <div class="video-info">
+        <h4 title="${v.title}">${v.title}</h4>
+        <div class="video-meta">
+          <span>📅 ${new Date(v.added).toLocaleDateString('fa-IR')}</span>
+          <span>💾 ${(v.size/1024/1024).toFixed(1)} MB</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    const videoEl = card.querySelector('video');
+    const overlay = card.querySelector('.video-play-overlay');
+    card.addEventListener('click', (e) => {
+      if(e.target.tagName === 'VIDEO') return;
+      videoEl.muted = false;
+      videoEl.controls = true;
+      overlay.style.display = 'none';
+      videoEl.play().catch(() => {});
+    });
+  });
+  updateDashVideos();
+}
+
+function updateDashVideos(){
+  const vList = $('dashVideos');
+  if(!vList) return;
+  if(siteVideos.length === 0){
+    vList.innerHTML = '<li class="dash-empty">هنوز ویدیویی آپلود نکردی</li>';
+  } else {
+    vList.innerHTML = siteVideos.slice(0,5).map(v =>
+      `<li><span>🎬 ${v.title.length > 25 ? v.title.slice(0,25) + '…' : v.title}</span><span>${(v.size/1024/1024).toFixed(1)} MB</span></li>`
+    ).join('');
+  }
+}
+
+function initVideoTabs(){
+  document.querySelectorAll('.video-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.video-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentVideoFilter = tab.dataset.cat;
+      renderSiteVideos();
+    });
+  });
+}
+
+async function loadSiteVideos(){
+  try {
+    siteVideos = await getAllVideos();
+    renderSiteVideos();
+  } catch(err){
+    console.error('خطا در بارگذاری ویدیوها:', err);
+  }
+}
+
+/* ========== ADMIN VIEW: Videos Management ========== */
+const ADMIN_CATS = [
+  { id:'technical',  name:'تحلیل تکنیکال', icon:'📈' },
+  { id:'psychology', name:'روانشناسی',     icon:'🧠' },
+  { id:'priceaction',name:'پرایس اکشن',    icon:'🎯' },
+  { id:'strategy',   name:'استراتژی‌ها',   icon:'♟️' },
+];
+let adminVideos = [];
+let adminCurrentCat = 'technical';
+let adminInited = false;
+
+function renderAdminTabs(){
+  const tabs = $('adminTabs');
+  if(!tabs) return;
+  tabs.innerHTML = '';
+  ADMIN_CATS.forEach(c => {
+    const count = adminVideos.filter(v => v.category === c.id).length;
+    const btn = document.createElement('button');
+    btn.className = 'admin-tab' + (c.id === adminCurrentCat ? ' active' : '');
+    btn.innerHTML = `${c.icon} ${c.name} <span class="count">${fmtFa(count)}</span>`;
+    btn.addEventListener('click', () => {
+      adminCurrentCat = c.id;
+      $('uploadTitle').textContent = `آپلود ویدیو در «${c.name}»`;
+      renderAdminTabs();
+      renderAdminVideos();
+    });
+    tabs.appendChild(btn);
+  });
+}
+
+function renderAdminVideos(){
+  const grid = $('adminVideoGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  const cat = ADMIN_CATS.find(c => c.id === adminCurrentCat);
+  const filtered = adminVideos.filter(v => v.category === adminCurrentCat).sort((a,b) => b.added - a.added);
+
+  if(filtered.length === 0){
+    grid.innerHTML = `
+      <div class="admin-empty">
+        <div class="emoji">${cat.icon}</div>
+        <div style="font-weight:700;color:#e5e7eb;margin-bottom:4px;">هنوز ویدیویی در «${cat.name}» نیست</div>
+        <div style="font-size:.85rem;">اولین ویدیوت رو با کادر بالا آپلود کن</div>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(v => {
+    const url = URL.createObjectURL(v.blob);
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.innerHTML = `
+      <div class="video-thumb">
+        <video src="${url}" controls preload="metadata"></video>
+      </div>
+      <div class="video-info">
+        <h4 title="${v.title}">${v.title}</h4>
+        <p>💾 ${(v.size/1024/1024).toFixed(1)} MB — 📅 ${new Date(v.added).toLocaleDateString('fa-IR')}</p>
+        <div class="admin-video-actions">
+          <button data-id="${v.id}">🗑️ حذف</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    card.querySelector('button[data-id]').addEventListener('click', async () => {
+      if(!confirm(`«${v.title}» حذف بشه؟`)) return;
+      await deleteVideoDB(v.id);
+      URL.revokeObjectURL(url);
+      adminVideos = await getAllVideos();
+      renderAdminTabs();
+      renderAdminVideos();
+      showToast('ویدیو حذف شد ✅');
+    });
+  });
+}
+
+function initAdminOnce(){
+  if(adminInited) return;
+  adminInited = true;
+
+  // Load videos and init UI
+  getAllVideos().then(vids => {
+    adminVideos = vids;
+    $('uploadTitle').textContent = `آپلود ویدیو در «${ADMIN_CATS[0].name}»`;
+    renderAdminTabs();
+    renderAdminVideos();
+  }).catch(err => console.error(err));
+
+  // Upload handlers
+  const uploadZone = $('uploadZone');
+  const fileInput = $('fileInput');
+
+  uploadZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => { handleAdminUpload(e.target.files); fileInput.value = ''; });
+
+  ['dragenter','dragover'].forEach(ev => uploadZone.addEventListener(ev, e => {
+    e.preventDefault(); uploadZone.classList.add('drag');
+  }));
+  ['dragleave','drop'].forEach(ev => uploadZone.addEventListener(ev, e => {
+    e.preventDefault(); uploadZone.classList.remove('drag');
+  }));
+  uploadZone.addEventListener('drop', e => handleAdminUpload(e.dataTransfer.files));
+}
+
+async function handleAdminUpload(files){
+  const vids = [...files].filter(f => f.type.startsWith('video/'));
+  if(vids.length === 0){ showToast('لطفاً فایل ویدیویی انتخاب کن', true); return; }
+
+  for(let i = 0; i < vids.length; i++){
+    await uploadAdminOne(vids[i], i + 1, vids.length);
+  }
+
+  adminVideos = await getAllVideos();
+  renderAdminTabs();
+  renderAdminVideos();
+}
+
+async function uploadAdminOne(file, idx, total){
+  $('progress').classList.add('show');
+  $('progressName').textContent = `(${fmtFa(idx)}/${fmtFa(total)}) ${file.name}`;
+
+  for(let p = 0; p <= 100; p += 10){
+    $('progressPercent').textContent = fmtFa(p) + '٪';
+    $('progressFill').style.width = p + '%';
+    await new Promise(r => setTimeout(r, 25));
+  }
+
+  const video = {
+    id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+    title: file.name.replace(/\.[^.]+$/, ''),
+    category: adminCurrentCat,
+    size: file.size,
+    blob: file,
+    added: Date.now()
+  };
+
+  await addVideoDB(video);
+  await new Promise(r => setTimeout(r, 150));
+
+  $('progress').classList.remove('show');
+  $('progressFill').style.width = '0%';
+}
+
+/* ========== Gold Price Animation ========== */
+let price = 2385;
+setInterval(() => {
+  price += (Math.random() - 0.48) * 1.8;
+  price = Math.max(2350, Math.min(2420, price));
+  if($('goldPrice')) $('goldPrice').textContent = '$' + Math.round(price).toLocaleString('fa-IR');
+}, 2500);
+
+/* ========== Router ========== */
+function route(){
+  const isAdmin = location.hash === '#admin';
+  document.documentElement.classList.toggle('admin-mode', isAdmin);
+  document.title = isAdmin ? 'پنل مدیریت | sina.forex' : 'sina.forex | آموزش حرفه‌ای بازارهای مالی';
+
+  if(isAdmin){
+    initAdminOnce();
+  } else {
+    loadSiteVideos();
+  }
+}
+window.addEventListener('hashchange', route);
+
+/* ========== Init ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  initVideoTabs();
+  loadSiteVideos();
+  updateAuthUI();
+  route();
+});
+</script>
+</body>
+</html>
