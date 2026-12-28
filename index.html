@@ -1011,6 +1011,126 @@ function deleteVideoDB(id){
     }).catch(reject);
   });
 }
+  /* ====== GitHub Remote Video Storage ====== */
+const GH_OWNER = 'sina705';
+const GH_REPO = 'my-site';
+const GH_BRANCH = 'main';
+const GH_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents`;
+const GH_PAGES = `https://sina705.github.io/my-site`;
+
+function getGhToken(){
+  let t = localStorage.getItem('gh_token');
+  if(!t){
+    t = prompt('توکن گیت‌هاب (Fine-grained با دسترسی Contents) را وارد کنید:');
+    if(t){ t = t.trim(); localStorage.setItem('gh_token', t); }
+  }
+  return t;
+}
+
+function fileToBase64(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+function utf8ToBase64(str){
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+async function loadRemoteVideos(){
+  try {
+    const res = await fetch(`${GH_PAGES}/videos.json?t=${Date.now()}`);
+    if(!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch(e){
+    console.error('خطا در خواندن videos.json:', e);
+    return [];
+  }
+}
+
+async function getRemoteVideosWithSha(){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const res = await fetch(`${GH_API}/videos.json?ref=${GH_BRANCH}&t=${Date.now()}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  if(res.status === 404) return { list: [], sha: null };
+  if(!res.ok) throw new Error('خطا در دریافت لیست ویدیوها');
+  const meta = await res.json();
+  const jsonStr = decodeURIComponent(escape(atob(meta.content.replace(/\s/g,''))));
+  return { list: JSON.parse(jsonStr || '[]'), sha: meta.sha };
+}
+
+async function ghUploadVideo(file, videoId, ext){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const base64 = await fileToBase64(file);
+  const path = `videos/${videoId}${ext}`;
+  const res = await fetch(`${GH_API}/${encodeURI(path)}`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      message: `upload video ${videoId}`,
+      content: base64,
+      branch: GH_BRANCH
+    })
+  });
+  if(!res.ok) throw new Error('آپلود ویدیو ناموفق بود');
+  return `${GH_PAGES}/${path}`;
+}
+
+async function ghSaveVideosList(list, sha){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const body = {
+    message: 'update videos.json',
+    content: utf8ToBase64(JSON.stringify(list, null, 2)),
+    branch: GH_BRANCH
+  };
+  if(sha) body.sha = sha;
+  const res = await fetch(`${GH_API}/videos.json`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+  });
+  if(!res.ok) throw new Error('ذخیره videos.json ناموفق بود');
+}
+
+async function ghDeleteVideo(video){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const path = video.filename || `videos/${video.id}.mp4`;
+  const fileRes = await fetch(`${GH_API}/${encodeURI(path)}?ref=${GH_BRANCH}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  if(fileRes.ok){
+    const fileMeta = await fileRes.json();
+    await fetch(`${GH_API}/${encodeURI(path)}`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: `delete video ${video.id}`,
+        sha: fileMeta.sha,
+        branch: GH_BRANCH
+      })
+    });
+  }
+  const { list, sha } = await getRemoteVideosWithSha();
+  await ghSaveVideosList(list.filter(x => x.id !== video.id), sha);
+}
 
 /* ========== MAIN SITE: Videos Display ========== */
 let siteVideos = [];
