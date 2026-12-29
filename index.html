@@ -1283,7 +1283,7 @@ function renderAdminVideos(){
   }
 
   filtered.forEach(v => {
-    const url = URL.createObjectURL(v.blob);
+  const url = v.url ? v.url : URL.createObjectURL(v.blob);
     const card = document.createElement('div');
     card.className = 'video-card';
     card.innerHTML = `
@@ -1301,13 +1301,22 @@ function renderAdminVideos(){
     grid.appendChild(card);
 
     card.querySelector('button[data-id]').addEventListener('click', async () => {
-      if(!confirm(`«${v.title}» حذف بشه؟`)) return;
+  if(!confirm(`«${v.title}» حذف بشه؟`)) return;
+  try {
+    if(v.url || v.filename){
+      await ghDeleteVideo(v);
+    } else {
       await deleteVideoDB(v.id);
-      URL.revokeObjectURL(url);
-      adminVideos = await getAllVideos();
-      renderAdminTabs();
-      renderAdminVideos();
-      showToast('ویدیو حذف شد ✅');
+    }
+    if(!v.url) URL.revokeObjectURL(url);
+    adminVideos = await loadRemoteVideos();
+    renderAdminTabs();
+    renderAdminVideos();
+    showToast('✅ ویدیو حذف شد');
+  } catch(err){
+    showToast('خطا در حذف: ' + err.message);
+  }
+});
     });
   });
 }
@@ -1316,7 +1325,7 @@ function initAdminOnce(){
   if(adminInited) return;
   adminInited = true;
 
-  // Load videos and init UI
+  loadRemoteVideos().then(vids => {
   getAllVideos().then(vids => {
     adminVideos = vids;
     $('uploadTitle').textContent = `آپلود ویدیو در «${ADMIN_CATS[0].name}»`;
@@ -1348,35 +1357,54 @@ async function handleAdminUpload(files){
     await uploadAdminOne(vids[i], i + 1, vids.length);
   }
 
-  adminVideos = await getAllVideos();
+  adminVideos = await loadRemoteVideos();
   renderAdminTabs();
   renderAdminVideos();
 }
-
 async function uploadAdminOne(file, idx, total){
-  $('progress').classList.add('show');
-  $('progressName').textContent = `(${fmtFa(idx)}/${fmtFa(total)}) ${file.name}`;
-
-  for(let p = 0; p <= 100; p += 10){
-    $('progressPercent').textContent = fmtFa(p) + '٪';
-    $('progressFill').style.width = p + '%';
-    await new Promise(r => setTimeout(r, 25));
+  if(file.size > 25 * 1024 * 1024){
+    showToast('حجم ' + file.name + ' بیشتر از ۲۵ مگابایته');
+    return;
   }
+  try {
+    $('#progress').classList.add('show');
+    $('#progressName').textContent = `(${fmtFa(idx)}/${fmtFa(total)}) ${file.name}`;
 
-  const video = {
-    id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-    title: file.name.replace(/\.[^.]+$/, ''),
-    category: adminCurrentCat,
-    size: file.size,
-    blob: file,
-    added: Date.now()
-  };
+    for(let p = 0; p <= 70; p += 10){
+      $('#progressPercent').textContent = fmtFa(p) + '%';
+      $('#progressFill').style.width = p + '%';
+      await new Promise(r => setTimeout(r, 120));
+    }
 
-  await addVideoDB(video);
-  await new Promise(r => setTimeout(r, 150));
+    const ext = (file.name.match(/\.[^.]+$/) || ['.mp4'])[0].toLowerCase();
+    const videoId = 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    const filename = `videos/${videoId}${ext}`;
 
-  $('progress').classList.remove('show');
-  $('progressFill').style.width = '0%';
+    const url = await ghUploadVideo(file, videoId, ext);
+
+    const { list, sha } = await getRemoteVideosWithSha();
+    list.push({
+      id: videoId,
+      title: file.name.replace(/\.[^.]+$/, ''),
+      category: adminCurrentCat,
+      size: file.size,
+      added: Date.now(),
+      filename: filename,
+      url: url
+    });
+    await ghSaveVideosList(list, sha);
+
+    $('#progressPercent').textContent = '100%';
+    $('#progressFill').style.width = '100%';
+    await new Promise(r => setTimeout(r, 250));
+  } catch(err){
+    showToast('خطا در آپلود: ' + err.message);
+  } finally {
+    $('#progress').classList.remove('show');
+    $('#progressFill').style.width = '0%';
+  }
+}
+
 }
 
 /* ========== Gold Price Animation ========== */
