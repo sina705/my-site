@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><title>سینکس Sinex | سینا فارکس | آموزش حرفه‌ای بازارهای مالی</title>
+<title>سینکس Sinex | سینا فارکس | آموزش حرفه‌ای بازارهای مالی</title>
 <meta name="description" content="سینکس (Sinex) و سینا فارکس؛ مرجع آموزش بازارهای مالی، فارکس، طلا و کریپتو از صفر تا حرفه‌ای.">
 <meta name="keywords" content="sinex, سینکس, sina.forex, سینا فارکس, آموزش بازارهای مالی, فارکس, طلا, کریپتو">
 <link rel="canonical" href="https://sina705.github.io/my-site/"></title>
@@ -1169,7 +1169,7 @@ function renderSiteVideos(){
   filtered.forEach(v => {
   const url = v.url ? v.url : (v.blob ? URL.createObjectURL(v.blob) : '');
   if(!v.url && v.blob) activeObjectUrls.push(url);
-
+const cat = VIDEO_CATS[v.category] || { name:'عمومی', icon:'🎬' };
     const card = document.createElement('div');
     card.className = 'video-card';
     card.innerHTML = `
