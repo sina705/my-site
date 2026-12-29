@@ -1167,9 +1167,8 @@ function renderSiteVideos(){
   }
 
   filtered.forEach(v => {
-    const url = URL.createObjectURL(v.blob);
-    activeObjectUrls.push(url);
-    const cat = VIDEO_CATS[v.category] || { name:'عمومی', icon:'🎬' };
+  const url = v.url ? v.url : (v.blob ? URL.createObjectURL(v.blob) : '');
+  if(!v.url && v.blob) activeObjectUrls.push(url);
 
     const card = document.createElement('div');
     card.className = 'video-card';
@@ -1227,13 +1226,12 @@ function initVideoTabs(){
 
 async function loadSiteVideos(){
   try {
-    siteVideos = await getAllVideos();
+    siteVideos = await loadRemoteVideos();
     renderSiteVideos();
   } catch(err){
     console.error('خطا در بارگذاری ویدیوها:', err);
   }
 }
-
 /* ========== ADMIN VIEW: Videos Management ========== */
 const ADMIN_CATS = [
   { id:'technical',  name:'تحلیل تکنیکال', icon:'📈' },
