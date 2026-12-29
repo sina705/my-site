@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>سینکس Sinex | سینا فارکس | آموزش حرفه‌ای بازارهای مالی</title>
 <meta name="description" content="سینکس (Sinex) و سینا فارکس؛ مرجع آموزش بازارهای مالی، فارکس، طلا و کریپتو از صفر تا حرفه‌ای.">
 <meta name="keywords" content="sinex, سینکس, sina.forex, سینا فارکس, آموزش بازارهای مالی, فارکس, طلا, کریپتو">
@@ -120,11 +123,11 @@ section{padding:90px 0;}
 #goldChart{min-height:520px;border-radius:14px;overflow:hidden;}
 
 /* ===== Stats ===== */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.stat{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;transition:.3s;}
-.stat:hover{transform:translateY(-4px);border-color:rgba(245,197,66,.35);}
-.stat-num{font-size:2.3rem;font-weight:900;color:var(--gold);letter-spacing:-1px;line-height:1.1;}
-.stat-label{color:var(--muted);font-size:.88rem;margin-top:6px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.stat{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:16px;padding:20px 12px;text-align:center;transition:.3s;}
+.stat:hover{transform:translateY(-3px);border-color:rgba(245,197,66,.35);}
+.stat-num{font-size:1.9rem;font-weight:900;color:var(--gold);letter-spacing:-1px;line-height:1.2;}
+.stat-label{color:var(--muted);font-size:.82rem;margin-top:6px;}
 
 /* ===== Courses ===== */
 .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
@@ -286,11 +289,41 @@ footer{background:#050810;border-top:1px solid var(--border);padding:52px 0 28px
 .admin-empty .emoji{font-size:2.2rem;margin-bottom:10px;opacity:.5;}
 body.admin-mode{background:#070a12;padding:0;}
 
+/* ===== CHATBOT WIDGET ===== */
+.chat-fab{position:fixed;bottom:22px;left:18px;z-index:1500;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;font-size:1.55rem;display:grid;place-items:center;box-shadow:0 10px 32px rgba(245,197,66,.45);transition:.3s;cursor:pointer;}
+.chat-fab:hover{transform:scale(1.08) translateY(-2px);}
+.chat-fab .chat-dot{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:var(--green);border:2px solid #070a12;animation:pulse 1.5s infinite;}
+.chat-window{position:fixed;bottom:92px;left:18px;z-index:1500;width:360px;max-width:calc(100vw - 28px);height:500px;max-height:calc(100vh - 130px);background:linear-gradient(170deg,#101829,#0c1220);border:1px solid rgba(245,197,66,.32);border-radius:20px;box-shadow:0 30px 70px -15px rgba(0,0,0,.9);display:none;flex-direction:column;overflow:hidden;transform-origin:bottom left;animation:pop .25s ease;}
+.chat-window.open{display:flex;}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(212,160,23,.08));border-bottom:1px solid var(--border);}
+.chat-head-info{display:flex;align-items:center;gap:10px;}
+.chat-avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:grid;place-items:center;font-size:1.2rem;color:#0a0e17;}
+.chat-head h4{font-size:.94rem;font-weight:800;}
+.chat-head small{display:flex;align-items:center;gap:5px;color:var(--green);font-size:.72rem;}
+.chat-head small::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
+.chat-close{background:rgba(255,255,255,.06);border:0;color:var(--muted);width:30px;height:30px;border-radius:9px;font-size:1rem;}
+.chat-close:hover{background:rgba(255,71,87,.18);color:var(--red);}
+.chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;}
+.chat-msg{max-width:84%;padding:10px 13px;border-radius:14px;font-size:.85rem;line-height:1.65;word-break:break-word;}
+.chat-msg.bot{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px;}
+.chat-msg.user{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;font-weight:600;align-self:flex-end;border-bottom-right-radius:4px;}
+.chat-msg.typing{color:var(--muted);font-style:italic;}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--border);background:rgba(255,255,255,.02);}
+.chat-quick button{padding:5px 10px;border-radius:100px;background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.25);color:var(--gold);font-size:.72rem;font-weight:600;cursor:pointer;transition:.2s;}
+.chat-quick button:hover{background:rgba(245,197,66,.2);}
+.chat-foot{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:#0a0f1c;}
+.chat-input{flex:1;padding:10px 13px;border-radius:11px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--font);font-size:.86rem;}
+.chat-input:focus{outline:none;border-color:var(--gold);}
+.chat-send{padding:0 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e17;font-weight:800;font-size:.85rem;cursor:pointer;}
+.chat-send:hover{filter:brightness(1.08);}
+
 /* ===== Responsive ===== */
 @media(max-width:960px){
   .hero-grid,.about-grid{grid-template-columns:1fr;gap:40px;}
   .courses{grid-template-columns:1fr;}
-  .stats{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .stat{padding:16px 10px;}
+  .stat-num{font-size:1.6rem;}
   .footer-grid{grid-template-columns:1fr 1fr;}
   .nav-links{display:none;}
   .burger{display:block;}
@@ -298,10 +331,9 @@ body.admin-mode{background:#070a12;padding:0;}
   .dash-grid{grid-template-columns:1fr;}
 }
 @media(max-width:560px){
-  .stats{grid-template-columns:1fr;}
   .form-row{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr;}
-  section{padding:64px 0;}
+  section{padding:54px 0;}
   .contact-box{padding:26px;}
   .modal{padding:26px;}
   .nav-login{display:none;}
@@ -309,6 +341,8 @@ body.admin-mode{background:#070a12;padding:0;}
   #adminView{padding:14px;}
   .admin-header{padding:14px 16px;}
   .admin-tab{padding:10px 14px;font-size:.85rem;}
+  .chat-window{width:calc(100vw - 24px);left:12px;bottom:84px;height:460px;}
+  .chat-fab{width:52px;height:52px;font-size:1.4rem;left:12px;bottom:16px;}
 }
 </style>
 </head>
@@ -394,7 +428,6 @@ body.admin-mode{background:#070a12;padding:0;}
         <div class="trust-item"><div class="trust-icon">⭐</div><div><b>۴.۹ / ۵</b><br>رضایت دانشجو</div></div>
       </div>
     </div>
-    </div>
     <div class="hero-card">
       <div class="card-head">
         <div class="card-title">طلا / دلار — XAUUSD</div>
@@ -413,7 +446,7 @@ body.admin-mode{background:#070a12;padding:0;}
       </div>
     </div>
   </div>
-</header>
+</section>
 
 <!-- Chart -->
 <section id="chart">
@@ -438,10 +471,10 @@ body.admin-mode{background:#070a12;padding:0;}
 <section>
   <div class="container">
     <div class="stats">
-      <div class="stat"><div class="stat-num" data-count="68">۰</div><div class="stat-label">دانشجوی فعال</div></div>
-      <div class="stat"><div class="stat-num" data-count="45">۰</div><div class="stat-label">ویدیوی آموزشی</div></div>
-      <div class="stat"><div class="stat-num" data-count="2">۰</div><div class="stat-label">سال تجربه</div></div>
-      <div class="stat"><div class="stat-num" data-count="96" data-suffix="٪">۰</div><div class="stat-label">رضایت دانشجو</div></div>
+      <div class="stat"><div class="stat-num">۶۸</div><div class="stat-label">دانشجوی فعال</div></div>
+      <div class="stat"><div class="stat-num">۴۵</div><div class="stat-label">ویدیوی آموزشی</div></div>
+      <div class="stat"><div class="stat-num">۲</div><div class="stat-label">سال تجربه</div></div>
+      <div class="stat"><div class="stat-num">۹۶٪</div><div class="stat-label">رضایت دانشجو</div></div>
     </div>
   </div>
 </section>
@@ -674,7 +707,6 @@ body.admin-mode{background:#070a12;padding:0;}
 <!-- ========== ADMIN VIEW ========== -->
 <div id="adminView">
   <div class="container">
-
     <div class="admin-header">
       <div class="logo">
         <div class="logo-mark">S</div>
@@ -701,8 +733,41 @@ body.admin-mode{background:#070a12;padding:0;}
     </div>
 
     <div class="video-grid" id="adminVideoGrid"></div>
-
   </div>
+</div>
+
+<!-- ========== CHATBOT WIDGET ========== -->
+<button class="chat-fab" id="chatFab" title="گفتگو با ربات سینکس">
+  🤖
+  <span class="chat-dot"></span>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="chat-avatar">🤖</div>
+      <div>
+        <h4>ربات هوشمند سینکس</h4>
+        <small>آنلاین — همیشه آماده گفتگو</small>
+      </div>
+    </div>
+    <button class="chat-close" id="chatClose">✕</button>
+  </div>
+
+  <div class="chat-body" id="chatBody"></div>
+
+  <div class="chat-quick" id="chatQuick">
+    <button data-q="قیمت طلا چنده؟">💰 قیمت طلا</button>
+    <button data-q="دوره ها چیه؟">📚 دوره‌ها</button>
+    <button data-q="یه جوک بگو">😄 یه جوک بگو</button>
+    <button data-q="یه معما بگو">🧩 معما</button>
+    <button data-q="فارکس چیه؟">📈 فارکس چیه؟</button>
+  </div>
+
+  <form class="chat-foot" id="chatForm">
+    <input type="text" class="chat-input" id="chatInput" placeholder="پیامت رو بنویس..." autocomplete="off">
+    <button type="submit" class="chat-send">ارسال</button>
+  </form>
 </div>
 
 <!-- Shared Toast -->
@@ -738,24 +803,6 @@ window.addEventListener('load', () => {
     });
   }
 });
-
-/* ========== Stats Counter ========== */
-const counters = document.querySelectorAll('.stat-num');
-const animateCount = el => {
-  const target = +el.dataset.count, suffix = el.dataset.suffix || '', dur = 1400;
-  const start = performance.now();
-  const tick = now => {
-    const p = Math.min((now - start)/dur, 1);
-    const val = Math.floor(target * (1 - Math.pow(1 - p, 3)));
-    el.textContent = fmtFa(val) + suffix;
-    if(p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-};
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ animateCount(e.target); io.unobserve(e.target); } });
-}, { threshold: 0.4 });
-counters.forEach(c => io.observe(c));
 
 /* ========== Mobile Menu ========== */
 $('burger').addEventListener('click', () => $('mobileMenu').classList.toggle('open'));
@@ -843,4 +890,736 @@ $('authForm').addEventListener('submit', e => {
   const name = $('authName').value.trim();
   const email = $('authEmail').value.trim();
   const pass = $('authPass').value;
-  $('authErr').textContent 
+  $('authErr').textContent = '';
+  try{
+    if(authMode === 'register'){
+      if(!name) throw new Error('نام را وارد کن');
+      if(pass.length < 6) throw new Error('رمز عبور حداقل ۶ کاراکتر باشد');
+      DB.register(name, email, pass);
+      showToast('ثبت‌نام موفق! 🎉');
+    } else {
+      DB.login(email, pass);
+      showToast('خوش آمدی! 👋');
+    }
+    closeModal('authModal');
+    $('authForm').reset();
+    updateAuthUI();
+  } catch(err){
+    $('authErr').textContent = err.message;
+  }
+});
+
+$('logoutBtn').addEventListener('click', () => {
+  DB.logout();
+  updateAuthUI();
+  showToast('از حساب خارج شدی');
+});
+
+/* ========== Courses ========== */
+const COURSES = [
+  { id:'beg', icon:'🌱', title:'دوره مبتدی', price:2900000,
+    desc:'شروع از صفر، آشنایی با بازارها، مفاهیم پایه و اولین معامله',
+    items:['آشنایی با فارکس و کریپتو','تحلیل تکنیکال مقدماتی','مدیریت ریسک پایه','ثبت‌نام در بروکر'], featured:false },
+  { id:'mid', icon:'📊', title:'دوره متوسط', price:5900000,
+    desc:'استراتژی‌های واقعی معامله‌گری، پرایس اکشن و روانشناسی بازار',
+    items:['پرایس اکشن حرفه‌ای','الگوهای کندلی پیشرفته','سیستم معاملاتی شخصی','ژورنال نویسی معاملات'], featured:true },
+  { id:'adv', icon:'🏆', title:'دوره پیشرفته', price:9900000,
+    desc:'معامله‌گری الگوریتمی، مدیریت پرتفوی و ساخت ربات معامله‌گر',
+    items:['معامله‌گری الگوریتمی','مدیریت پرتفوی حرفه‌ای','ساخت ربات ترید','منتورینگ خصوصی'], featured:false }
+];
+
+function renderCourses(){
+  const grid = $('coursesGrid');
+  grid.innerHTML = '';
+  const user = DB.current;
+  COURSES.forEach(c => {
+    const owned = user && user.courses.includes(c.id);
+    const card = document.createElement('div');
+    card.className = 'course' + (c.featured ? ' featured' : '') + (owned ? ' owned' : '');
+    card.innerHTML = `
+      ${c.featured && !owned ? '<div class="course-tag">پرفروش‌ترین</div>' : ''}
+      ${owned ? '<div class="course-tag owned-tag">✓ خریداری شده</div>' : ''}
+      <div class="course-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      <div class="course-foot">
+        <div class="price">${fmtFa(c.price/1000000)} میلیون <small>تومان</small></div>
+      </div>
+      ${owned
+        ? '<button class="btn btn-ghost buy" disabled style="opacity:.6;cursor:default;">✓ در دوره‌های من</button>'
+        : `<button class="btn btn-gold buy" data-course="${c.id}">${user ? 'خرید دوره' : 'ثبت‌نام در دوره'}</button>`}
+    `;
+    grid.appendChild(card);
+  });
+  document.querySelectorAll('.buy').forEach(btn => {
+    if(btn.disabled) return;
+    btn.addEventListener('click', () => startPurchase(btn.dataset.course));
+  });
+}
+
+function startPurchase(courseId){
+  if(!DB.current){
+    showToast('اول وارد حساب کاربری شو', true);
+    $('authModal').classList.add('show');
+    return;
+  }
+  const c = COURSES.find(x => x.id === courseId);
+  $('payCourseName').textContent = c.title;
+  $('payAmount').textContent = fmtFa(c.price) + ' تومان';
+  $('payModal').classList.add('show');
+  $('payNow').onclick = () => simulatePayment(c);
+  $('payNow').disabled = false;
+  $('payNow').textContent = 'پرداخت امن';
+}
+
+function simulatePayment(course){
+  $('payNow').disabled = true;
+  $('payContent').innerHTML = `<h3>در حال پردازش...</h3><div class="pay-spinner"></div><p class="pay-desc">لطفاً صفحه را نبندید</p>`;
+  setTimeout(() => {
+    const user = DB.current;
+    if(!user.courses.includes(course.id)) user.courses.push(course.id);
+    DB.updateUser(user);
+    $('payModal').classList.remove('show');
+    $('payContent').innerHTML = `<h3>پرداخت دوره</h3><p class="sub" id="payCourseName">${course.title}</p><div class="pay-amount" id="payAmount">${fmtFa(course.price)} تومان</div><p class="pay-desc">با کلیک روی دکمه زیر به درگاه پرداخت منتقل می‌شوی</p><button class="btn btn-gold" style="width:100%;justify-content:center;" id="payNow">پرداخت امن</button>`;
+    showToast(`دوره «${course.title}» خریداری شد 🎉`);
+    updateAuthUI();
+  }, 2000);
+}
+
+function renderDashboard(){
+  const user = DB.current;
+  if(!user) return;
+  const cList = $('dashCourses');
+  if(user.courses.length === 0){
+    cList.innerHTML = '<li class="dash-empty">هنوز دوره‌ای خریداری نکردی</li>';
+  } else {
+    cList.innerHTML = user.courses.map(id => {
+      const c = COURSES.find(x => x.id === id);
+      return `<li><span>${c.icon} ${c.title}</span><span>✓ فعال</span></li>`;
+    }).join('');
+  }
+  updateDashVideos();
+}
+
+/* ========== SHARED IndexedDB ========== */
+const SHARED_DB = 'sina_forex_db';
+const SHARED_STORE = 'videos';
+const VIDEO_CATS = {
+  'technical':  { name:'تحلیل تکنیکال', icon:'📈' },
+  'psychology': { name:'روانشناسی',     icon:'🧠' },
+  'priceaction':{ name:'پرایس اکشن',    icon:'🎯' },
+  'strategy':   { name:'استراتژی‌ها',   icon:'♟️' }
+};
+
+function openSharedDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(SHARED_DB, 1);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if(!d.objectStoreNames.contains(SHARED_STORE)){
+        d.createObjectStore(SHARED_STORE, { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function getAllVideos(){
+  return new Promise((resolve, reject) => {
+    openSharedDB().then(db => {
+      if(!db.objectStoreNames.contains(SHARED_STORE)){ resolve([]); return; }
+      const tx = db.transaction(SHARED_STORE, 'readonly');
+      const req = tx.objectStore(SHARED_STORE).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    }).catch(reject);
+  });
+}
+
+function deleteVideoDB(id){
+  return new Promise((resolve, reject) => {
+    openSharedDB().then(db => {
+      const tx = db.transaction(SHARED_STORE, 'readwrite');
+      tx.objectStore(SHARED_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    }).catch(reject);
+  });
+}
+
+/* ====== GitHub Remote Video Storage ====== */
+const GH_OWNER = 'sina705';
+const GH_REPO = 'my-site';
+const GH_BRANCH = 'main';
+const GH_API = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents`;
+const GH_PAGES = `https://sina705.github.io/my-site`;
+
+function getGhToken(){
+  let t = localStorage.getItem('gh_token');
+  if(!t){
+    t = prompt('توکن گیت‌هاب (Fine-grained با دسترسی Contents) را وارد کنید:');
+    if(t){ t = t.trim(); localStorage.setItem('gh_token', t); }
+  }
+  return t;
+}
+
+function fileToBase64(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(',')[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+function utf8ToBase64(str){
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+async function loadRemoteVideos(){
+  try {
+    const res = await fetch(`${GH_PAGES}/videos.json?t=${Date.now()}`);
+    if(!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch(e){
+    console.error('خطا در خواندن videos.json:', e);
+    return [];
+  }
+}
+
+async function getRemoteVideosWithSha(){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const res = await fetch(`${GH_API}/videos.json?ref=${GH_BRANCH}&t=${Date.now()}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  if(res.status === 404) return { list: [], sha: null };
+  if(!res.ok) throw new Error('خطا در دریافت لیست ویدیوها');
+  const meta = await res.json();
+  const jsonStr = decodeURIComponent(escape(atob(meta.content.replace(/\s/g,''))));
+  return { list: JSON.parse(jsonStr || '[]'), sha: meta.sha };
+}
+
+async function ghUploadVideo(file, videoId, ext){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const base64 = await fileToBase64(file);
+  const path = `videos/${videoId}${ext}`;
+  const res = await fetch(`${GH_API}/${encodeURI(path)}`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      message: `upload video ${videoId}`,
+      content: base64,
+      branch: GH_BRANCH
+    })
+  });
+  if(!res.ok) throw new Error('آپلود ویدیو ناموفق بود (دسترسی توکن را چک کن)');
+  return `${GH_PAGES}/${path}`;
+}
+
+async function ghSaveVideosList(list, sha){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const body = {
+    message: 'update videos.json',
+    content: utf8ToBase64(JSON.stringify(list, null, 2)),
+    branch: GH_BRANCH
+  };
+  if(sha) body.sha = sha;
+  const res = await fetch(`${GH_API}/videos.json`, {
+    method: 'PUT',
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(body)
+  });
+  if(!res.ok) throw new Error('ذخیره videos.json ناموفق بود');
+}
+
+async function ghDeleteVideo(video){
+  const token = getGhToken();
+  if(!token) throw new Error('توکن گیت‌هاب وارد نشده');
+  const path = video.filename || `videos/${video.id}.mp4`;
+  const fileRes = await fetch(`${GH_API}/${encodeURI(path)}?ref=${GH_BRANCH}`, {
+    headers: { 'Authorization': `Bearer ${token}` }
+  });
+  if(fileRes.ok){
+    const fileMeta = await fileRes.json();
+    await fetch(`${GH_API}/${encodeURI(path)}`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: `delete video ${video.id}`,
+        sha: fileMeta.sha,
+        branch: GH_BRANCH
+      })
+    });
+  }
+  const { list, sha } = await getRemoteVideosWithSha();
+  await ghSaveVideosList(list.filter(x => x.id !== video.id), sha);
+}
+
+/* ========== MAIN SITE: Videos Display ========== */
+let siteVideos = [];
+let currentVideoFilter = 'all';
+let activeObjectUrls = [];
+
+function revokeOldUrls(){
+  activeObjectUrls.forEach(u => URL.revokeObjectURL(u));
+  activeObjectUrls = [];
+}
+
+function renderSiteVideos(){
+  const grid = $('siteVideoGrid');
+  if(!grid) return;
+  revokeOldUrls();
+  grid.innerHTML = '';
+
+  const filtered = siteVideos
+    .filter(v => currentVideoFilter === 'all' || v.category === currentVideoFilter)
+    .sort((a,b) => (b.added || 0) - (a.added || 0));
+
+  if(filtered.length === 0){
+    const catName = currentVideoFilter === 'all' ? '' : (VIDEO_CATS[currentVideoFilter]?.name || '');
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">🎬</div>
+        <div style="font-weight:700;color:var(--text);margin-bottom:4px;">
+          ${currentVideoFilter === 'all' ? 'هنوز ویدیویی آپلود نشده' : `ویدیویی در «${catName}» نیست`}
+        </div>
+        <div style="font-size:.85rem;">ویدیوهای آموزشی به‌زودی اینجا نمایش داده می‌شن</div>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(v => {
+    const url = v.url ? v.url : (v.blob ? URL.createObjectURL(v.blob) : '');
+    if(!v.url && v.blob) activeObjectUrls.push(url);
+    const cat = VIDEO_CATS[v.category] || { name:'عمومی', icon:'🎬' };
+
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.innerHTML = `
+      <div class="video-thumb">
+        <video src="${url}" preload="metadata" muted></video>
+        <div class="video-cat-badge">${cat.icon} ${cat.name}</div>
+        <div class="video-play-overlay"><div class="play-circle"></div></div>
+      </div>
+      <div class="video-info">
+        <h4 title="${v.title}">${v.title}</h4>
+        <div class="video-meta">
+          <span>📅 ${v.added ? new Date(v.added).toLocaleDateString('fa-IR') : '—'}</span>
+          <span>💾 ${v.size ? (v.size/1024/1024).toFixed(1) : '0'} MB</span>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    const videoEl = card.querySelector('video');
+    const overlay = card.querySelector('.video-play-overlay');
+    card.addEventListener('click', (e) => {
+      if(e.target.tagName === 'VIDEO') return;
+      videoEl.muted = false;
+      videoEl.controls = true;
+      overlay.style.display = 'none';
+      videoEl.play().catch(() => {});
+    });
+  });
+  updateDashVideos();
+}
+
+function updateDashVideos(){
+  const vList = $('dashVideos');
+  if(!vList) return;
+  if(siteVideos.length === 0){
+    vList.innerHTML = '<li class="dash-empty">هنوز ویدیویی آپلود نکردی</li>';
+  } else {
+    vList.innerHTML = siteVideos.slice(0,5).map(v =>
+      `<li><span>🎬 ${v.title.length > 25 ? v.title.slice(0,25) + '…' : v.title}</span><span>${v.size ? (v.size/1024/1024).toFixed(1) : '0'} MB</span></li>`
+    ).join('');
+  }
+}
+
+function initVideoTabs(){
+  document.querySelectorAll('.video-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.video-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentVideoFilter = tab.dataset.cat;
+      renderSiteVideos();
+    });
+  });
+}
+
+async function loadSiteVideos(){
+  try {
+    siteVideos = await loadRemoteVideos();
+    renderSiteVideos();
+  } catch(err){
+    console.error('خطا در بارگذاری ویدیوها:', err);
+  }
+}
+
+/* ========== ADMIN VIEW: Videos Management ========== */
+const ADMIN_CATS = [
+  { id:'technical',  name:'تحلیل تکنیکال', icon:'📈' },
+  { id:'psychology', name:'روانشناسی',     icon:'🧠' },
+  { id:'priceaction',name:'پرایس اکشن',    icon:'🎯' },
+  { id:'strategy',   name:'استراتژی‌ها',   icon:'♟️' },
+];
+let adminVideos = [];
+let adminCurrentCat = 'technical';
+let adminInited = false;
+
+function renderAdminTabs(){
+  const tabs = $('adminTabs');
+  if(!tabs) return;
+  tabs.innerHTML = '';
+  ADMIN_CATS.forEach(c => {
+    const count = adminVideos.filter(v => v.category === c.id).length;
+    const btn = document.createElement('button');
+    btn.className = 'admin-tab' + (c.id === adminCurrentCat ? ' active' : '');
+    btn.innerHTML = `${c.icon} ${c.name} <span class="count">${fmtFa(count)}</span>`;
+    btn.addEventListener('click', () => {
+      adminCurrentCat = c.id;
+      $('uploadTitle').textContent = `آپلود ویدیو در «${c.name}»`;
+      renderAdminTabs();
+      renderAdminVideos();
+    });
+    tabs.appendChild(btn);
+  });
+}
+
+function renderAdminVideos(){
+  const grid = $('adminVideoGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  const cat = ADMIN_CATS.find(c => c.id === adminCurrentCat);
+  const filtered = adminVideos.filter(v => v.category === adminCurrentCat).sort((a,b) => (b.added || 0) - (a.added || 0));
+
+  if(filtered.length === 0){
+    grid.innerHTML = `
+      <div class="admin-empty">
+        <div class="emoji">${cat.icon}</div>
+        <div style="font-weight:700;color:#e5e7eb;margin-bottom:4px;">هنوز ویدیویی در «${cat.name}» نیست</div>
+        <div style="font-size:.85rem;">اولین ویدیوت رو با کادر بالا آپلود کن</div>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(v => {
+    const url = v.url ? v.url : (v.blob ? URL.createObjectURL(v.blob) : '');
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.innerHTML = `
+      <div class="video-thumb">
+        <video src="${url}" controls preload="metadata"></video>
+      </div>
+      <div class="video-info">
+        <h4 title="${v.title}">${v.title}</h4>
+        <p>💾 ${v.size ? (v.size/1024/1024).toFixed(1) : '0'} MB — 📅 ${v.added ? new Date(v.added).toLocaleDateString('fa-IR') : '—'}</p>
+        <div class="admin-video-actions">
+          <button data-id="${v.id}">🗑️ حذف</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    card.querySelector('button[data-id]').addEventListener('click', async () => {
+      if(!confirm(`«${v.title}» حذف بشه؟`)) return;
+      try {
+        if(v.url || v.filename){
+          await ghDeleteVideo(v);
+        } else {
+          await deleteVideoDB(v.id);
+        }
+        if(!v.url && v.blob) URL.revokeObjectURL(url);
+        adminVideos = await loadRemoteVideos();
+        renderAdminTabs();
+        renderAdminVideos();
+        showToast('✅ ویدیو حذف شد');
+      } catch(err){
+        showToast('خطا در حذف: ' + err.message);
+      }
+    });
+  });
+}
+
+function initAdminOnce(){
+  if(adminInited) return;
+  adminInited = true;
+
+  loadRemoteVideos().then(vids => {
+    adminVideos = vids;
+    $('uploadTitle').textContent = `آپلود ویدیو در «${ADMIN_CATS[0].name}»`;
+    renderAdminTabs();
+    renderAdminVideos();
+  }).catch(err => console.error(err));
+
+  const uploadZone = $('uploadZone');
+  const fileInput = $('fileInput');
+
+  uploadZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => { handleAdminUpload(e.target.files); fileInput.value = ''; });
+
+  ['dragenter','dragover'].forEach(ev => uploadZone.addEventListener(ev, e => {
+    e.preventDefault(); uploadZone.classList.add('drag');
+  }));
+  ['dragleave','drop'].forEach(ev => uploadZone.addEventListener(ev, e => {
+    e.preventDefault(); uploadZone.classList.remove('drag');
+  }));
+  uploadZone.addEventListener('drop', e => handleAdminUpload(e.dataTransfer.files));
+}
+
+async function handleAdminUpload(files){
+  const vids = [...files].filter(f => f.type.startsWith('video/'));
+  if(vids.length === 0){ showToast('لطفاً فایل ویدیویی انتخاب کن', true); return; }
+
+  for(let i = 0; i < vids.length; i++){
+    await uploadAdminOne(vids[i], i + 1, vids.length);
+  }
+
+  adminVideos = await loadRemoteVideos();
+  renderAdminTabs();
+  renderAdminVideos();
+}
+
+async function uploadAdminOne(file, idx, total){
+  if(file.size > 25 * 1024 * 1024){
+    showToast('حجم ' + file.name + ' بیشتر از ۲۵ مگابایته');
+    return;
+  }
+  try {
+    $('#progress').classList.add('show');
+    $('#progressName').textContent = `(${fmtFa(idx)}/${fmtFa(total)}) ${file.name}`;
+
+    for(let p = 0; p <= 70; p += 10){
+      $('#progressPercent').textContent = fmtFa(p) + '%';
+      $('#progressFill').style.width = p + '%';
+      await new Promise(r => setTimeout(r, 120));
+    }
+
+    const ext = (file.name.match(/\.[^.]+$/) || ['.mp4'])[0].toLowerCase();
+    const videoId = 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    const filename = `videos/${videoId}${ext}`;
+
+    const url = await ghUploadVideo(file, videoId, ext);
+
+    const { list, sha } = await getRemoteVideosWithSha();
+    list.push({
+      id: videoId,
+      title: file.name.replace(/\.[^.]+$/, ''),
+      category: adminCurrentCat,
+      size: file.size,
+      added: Date.now(),
+      filename: filename,
+      url: url
+    });
+    await ghSaveVideosList(list, sha);
+
+    $('#progressPercent').textContent = '100%';
+    $('#progressFill').style.width = '100%';
+    await new Promise(r => setTimeout(r, 250));
+  } catch(err){
+    showToast('خطا در آپلود: ' + err.message);
+  } finally {
+    $('#progress').classList.remove('show');
+    $('#progressFill').style.width = '0%';
+  }
+}
+
+/* ========== Gold Price Animation ========== */
+let price = 2385;
+setInterval(() => {
+  price += (Math.random() - 0.48) * 1.8;
+  price = Math.max(2350, Math.min(2420, price));
+  if($('goldPrice')) $('goldPrice').textContent = '$' + Math.round(price).toLocaleString('fa-IR');
+}, 2500);
+
+/* ========== SMART CHATBOT ========== */
+const CHAT_KEY = 'sinex_chat_history';
+const JOKES = [
+  "یه روز یه تریدر می‌گه: «من هیچ‌وقت ضرر نمی‌کنم!» دوستاش می‌گن: «آخه چرا؟» می‌گه: «چون هنوز نفروختم!» 😂📉",
+  "فرق تریدر با ماهیگیر چیه؟ ماهیگیر وقتی صید می‌کنه خوشحاله، تریدر وقتی صید می‌کنه (سود) می‌گه «کاش بیشتر صبر می‌کردم!» 🎣📈",
+  "یه بنده‌خدایی می‌خواست طلا بخره، رفت مغازه گفت: «آقا طلای ۲۴ عیار دارید؟» گفت: «داریم، ولی باید اول با پیوت پوینت چک کنم!» 😅🥇",
+  "چرا تریدرها عینک آفتابی می‌زنن؟ چون آینده بازار رو خیلی روشن نمی‌بینن! 😎📊",
+  "به یه تریدر گفتن استراحت کن، گفت: «نمی‌شه، بازار بسته‌ست ولی چارت تو ذهنمه!» 🧠📉",
+  "قانون اول بازار: هر وقت مطمئنی بازار می‌ره بالا، برو چای بریز! ☕😂"
+];
+const RIDDLES = [
+  "🧩 معمای مالی: چیزی که وقتی می‌خری نمی‌تونی ببینی، ولی وقتی می‌فروشی پشیمون می‌شی! چیه؟\n(جواب: سود شناور / یا نوسان!)",
+  "🧩 معما: دو تا تریدر با هم شریک شدن، اولی ۱۰۰ دلار سود کرد دومی ۵۰ دلار ضرر؛ اسم این پرتفوی چیه؟\n(جواب: سود خالص ۵۰ دلاری با استرس ۱۵۰ دلاری! 😄)",
+  "🧩 معما: چیزی که هرچی بزرگ‌تر باشه، ضررت هم بزرگ‌تره ولی همه دوستش دارن! چیه؟\n(جواب: اهرم / Leverage!)",
+  "🧩 معما: کدوم کندل هم قرمزه هم سبز، هم امید داره هم ترس؟\n(جواب: کندل دوجی / Doji!)",
+  "🧩 معما: وقتی همه می‌خرن، تو باید چی کار کنی؟\n(جواب: طبق قانون وارن بافت: بترسی! 😉)"
+];
+const TIPS = [
+  "💡 نکته طلایی: هیچ‌وقت بیشتر از ۱ تا ۲ درصد سرمایه‌ت رو در یک معامله ریسک نکن.",
+  "💡 راز موفقیت در ترید: ژورنال نویسی! هر معامله رو ثبت کن تا الگوهای اشتباهت رو ببینی.",
+  "💡 بدون حد ضرر (Stop Loss) وارد معامله نشو؛ حتی اگه ۹۹٪ مطمئنی!",
+  "💡 احساسات بزرگ‌ترین دشمن تریدره؛ وقتی عصبانی یا هیجان‌زده‌ای، دست به معامله نزن.",
+  "💡 صبر کردن هم یک پوزیشن است! گاهی بهترین معامله، «معامله نکردن» است."
+];
+
+let chatHistory = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
+if(!chatHistory.length){
+  chatHistory = [{ role:'bot', text:'سلام! 👋 من ربات هوشمند سینکس هستم 🤖✨\nمی‌تونم درباره دوره‌ها، قیمت طلا، آموزش فارکس و مدیریت ریسک راهنماییت کنم؛ یا اگه دوست داری برات جوک و معما بگم تا سرگرم بشی! 😄\nچطور می‌تونم کمکت کنم؟' }];
+  localStorage.setItem(CHAT_KEY, JSON.stringify(chatHistory));
+}
+
+function saveChat(){
+  localStorage.setItem(CHAT_KEY, JSON.stringify(chatHistory.slice(-40)));
+}
+
+function renderChat(){
+  const body = $('chatBody');
+  body.innerHTML = '';
+  chatHistory.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + m.role;
+    div.innerHTML = m.text.replace(/\n/g, '<br>');
+    body.appendChild(div);
+  });
+  body.scrollTop = body.scrollHeight;
+}
+
+function pushChat(role, text){
+  chatHistory.push({ role, text });
+  saveChat();
+  renderChat();
+}
+
+function getBotReply(input){
+  const q = input.trim().toLowerCase();
+
+  if(/سلام|درود|hi|hello|hey|خوبی|چطوری/.test(q)){
+    return "سلام و درود! 🌟 خوش اومدی به سینکس. امروز حالت چطوره؟ دوست داری درباره بازارهای مالی یاد بگیری یا یه جوک بشنوی؟ 😄";
+  }
+  if(/کی هستی|اسمت|چیکار|ربات|بات/.test(q)){
+    return "من 🤖 ربات دستیار سینکس (Sina.forex) هستم؛ ساخته شده برای راهنمایی دانشجوها در بازارهای مالی، طلا، فارکس و کریپتو و همچنین سرگرم کردن شما با جوک و معما! 😉";
+  }
+  if(/جوک|بخند|سرگرم|خنده|حوصله/.test(q)){
+    return JOKES[Math.floor(Math.random() * JOKES.length)] + "\n\nیه جوک دیگه هم می‌خوای؟ 😄";
+  }
+  if(/معما|چیستان|بازی|حدس/.test(q)){
+    return RIDDLES[Math.floor(Math.random() * RIDDLES.length)] + "\n\nنظرت چیه؟ درست حدس زدی؟ 🤔";
+  }
+  if(/طلا|انس|xau|قیمت/.test(q)){
+    return `💰 قیمت لحظه‌ای طلا (XAU/USD) در حدود <b>$${Math.round(price).toLocaleString('fa-IR')}</b> است.\nمی‌تونی نمودار کامل و زنده رو توی بخش <a href="#chart" style="color:var(--gold);text-decoration:underline;">نمودار زنده طلا</a> ببینی. 📊`;
+  }
+  if(/دوره|آموزش|قیمت دوره|کلاس|ثبت نام|ثبت‌نام/.test(q)){
+    return "📚 ما ۳ دوره داریم:\n1️⃣ <b>دوره مبتدی</b> (۲.۹ میلیون تومان) — شروع از صفر\n2️⃣ <b>دوره متوسط</b> (۵.۹ میلیون تومان) — پرایس اکشن و استراتژی (پرفروش‌ترین)\n3️⃣ <b>دوره پیشرفته</b> (۹.۹ میلیون تومان) — الگوریتمی و مدیریت پرتفوی\nبرای مشاهده جزئیات به بخش <a href='#courses' style='color:var(--gold);text-decoration:underline;'>دوره‌ها</a> برو! 🚀";
+  }
+  if(/فارکس|بورس|کریپتو|بیت کوین|بیت‌کوین|ترید|پرایس اکشن|تکنیکال|تحلیل/.test(q)){
+    return "📈 بازار فارکس بازار جهانی ارزهاست (مثل EUR/USD) و کریپتو هم بازار ارزهای دیجیتال. برای شروع:\n۱. مفاهیم پایه و مدیریت سرمایه\n۲. تحلیل تکنیکال و پرایس اکشن\n۳. تمرین در حساب دمو\nویدیوهای آموزشی رایگان هم توی بخش <a href='#videos' style='color:var(--gold);text-decoration:underline;'>ویدیوها</a> داریم! 🎬";
+  }
+  if(/ریسک|ضرر|استاپ|مدیریت سرمایه|ترس|استرس/.test(q)){
+    return TIPS[Math.floor(Math.random() * TIPS.length)] + "\nبرای یادگیری کامل روانشناسی و مدیریت ریسک، دوره متوسط عالیه! 🧠";
+  }
+  if(/ویدیو|فیلم|کلیپ/.test(q)){
+    return "🎬 ویدیوهای آموزشی ما در ۴ دسته‌بندی (تحلیل تکنیکال، روانشناسی، پرایس اکشن، استراتژی‌ها) توی بخش <a href='#videos' style='color:var(--gold);text-decoration:underline;'>ویدیوها</a> در دسترسه!";
+  }
+  if(/تماس|پشتیبانی|ارتباط|شماره|ایمیل|ادرس|آدرس|ادمین/.test(q)){
+    return "📞 می‌تونی از طریق بخش <a href='#contact' style='color:var(--gold);text-decoration:underline;'>تماس</a> پیام بدی، یا ما رو در اینستاگرام <b>@sina.forex</b> و تلگرام <b>@sina_forex</b> دنبال کنی! 😊";
+  }
+  if(/درباره|سینا|کی ساخته|مالک/.test(q)){
+    return "👨‍💼 <b>sina.forex</b> یک تریدر با ۲ سال تجربه در بازار طلا، فارکس و کریپتو هست که تجربیات واقعی‌اش رو اینجا آموزش می‌ده. توی بخش <a href='#about' style='color:var(--gold);text-decoration:underline;'>درباره من</a> بیشتر بخون!";
+  }
+  if(/خداحافظ|بای|فعلا|فعلاً|خدانگهدار/.test(q)){
+    return "خدانگهدار! 👋 موفق و پر سود باشی! هر وقت خواستی برگرد، من همینجام 🤖✨";
+  }
+  if(/ممنون|مرسی|سپاس|دمت گرم/.test(q)){
+    return "خواهش می‌کنم! 🌹 همیشه خوشحالم که می‌تونم کمکت کنم. سؤال دیگه‌ای داری؟ 😊";
+  }
+  if(/حالت چطوره|خوبی|چطوری/.test(q)){
+    return "من که عالیم! ⚡️ تو چطوری؟ آماده‌ای یه چیز جدید یاد بگیری یا یه معما حل کنیم؟ 😄";
+  }
+
+  const fallbacks = [
+    "جالب بود! 🤔 من بیشتر روی موضوعات بازارهای مالی، دوره‌ها، قیمت طلا و سرگرمی (جوک/معما) تمرکز دارم. دوست داری کدوم رو امتحان کنیم؟ 😊",
+    "متوجه شدم! 😊 می‌تونی از دکمه‌های پایین استفاده کنی یا بپرسی: «قیمت طلا چنده؟»، «دوره‌ها چیه؟» یا «یه جوک بگو».",
+    "چه سؤال جالبی! اگه دوست داری درباره ترید یاد بگیری بگو «آموزش فارکس»، یا اگه خسته‌ای بگو «یه جوک بگو» 😄"
+  ];
+  return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+}
+
+function sendChatMessage(text){
+  const clean = text.trim();
+  if(!clean) return;
+  pushChat('user', clean);
+  const body = $('chatBody');
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg bot typing';
+  typing.textContent = 'در حال تایپ...';
+  body.appendChild(typing);
+  body.scrollTop = body.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    const reply = getBotReply(clean);
+    pushChat('bot', reply);
+  }, 650);
+}
+
+$('chatFab').addEventListener('click', () => {
+  const w = $('chatWindow');
+  w.classList.toggle('open');
+  if(w.classList.contains('open')){
+    renderChat();
+    $('chatInput').focus();
+  }
+});
+$('chatClose').addEventListener('click', () => $('chatWindow').classList.remove('open'));
+
+$('chatForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const inp = $('chatInput');
+  sendChatMessage(inp.value);
+  inp.value = '';
+});
+
+document.querySelectorAll('#chatQuick button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if(!$('chatWindow').classList.contains('open')) $('chatWindow').classList.add('open');
+    sendChatMessage(btn.dataset.q);
+  });
+});
+
+/* ========== Router ========== */
+function route(){
+  const isAdmin = location.hash === '#admin';
+  document.documentElement.classList.toggle('admin-mode', isAdmin);
+  document.title = isAdmin ? 'پنل مدیریت | سینکس Sinex' : 'سینکس Sinex | سینا فارکس | آموزش حرفه‌ای بازارهای مالی';
+
+  if(isAdmin){
+    initAdminOnce();
+  } else {
+    loadSiteVideos();
+  }
+}
+window.addEventListener('hashchange', route);
+
+/* ========== Init ========== */
+document.addEventListener('DOMContentLoaded', () => {
+  initVideoTabs();
+  loadSiteVideos();
+  updateAuthUI();
+  renderChat();
+  route();
+});
+</script>
+</body>
+</html>
