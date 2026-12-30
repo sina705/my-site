@@ -1403,12 +1403,12 @@ async function uploadAdminOne(file, idx, total){
     return;
   }
   try {
-    $('#progress').classList.add('show');
-    $('#progressName').textContent = `(${fmtFa(idx)}/${fmtFa(total)}) ${file.name}`;
+    $('progress').classList.add('show');
+    $('progressName').textContent = `(${fmtFa(idx)}/${fmtFa(total)}) ${file.name}`;
 
     for(let p = 0; p <= 70; p += 10){
-      $('#progressPercent').textContent = fmtFa(p) + '%';
-      $('#progressFill').style.width = p + '%';
+      $('progressPercent').textContent = fmtFa(p) + '%';
+      $('progressFill').style.width = p + '%';
       await new Promise(r => setTimeout(r, 120));
     }
 
@@ -1430,14 +1430,14 @@ async function uploadAdminOne(file, idx, total){
     });
     await ghSaveVideosList(list, sha);
 
-    $('#progressPercent').textContent = '100%';
-    $('#progressFill').style.width = '100%';
+    $('progressPercent').textContent = '100%';
+    $('progressFill').style.width = '100%';
     await new Promise(r => setTimeout(r, 250));
   } catch(err){
     showToast('خطا در آپلود: ' + err.message);
   } finally {
-    $('#progress').classList.remove('show');
-    $('#progressFill').style.width = '0%';
+    $('progress').classList.remove('show');
+    $('progressFill').style.width = '0%';
   }
 }
 
@@ -1460,7 +1460,7 @@ const JOKES = [
   "قانون اول بازار: هر وقت مطمئنی بازار می‌ره بالا، برو چای بریز! ☕😂"
 ];
 const RIDDLES = [
-  "🧩 معمای مالی: چیزی که وقتی می‌خری نمی‌تونی ببینی، ولی وقتی می‌فروشی پشیمون می‌شی! چیه؟\n(جواب: سود شناور / یا نوسان!)",
+  "🧩 معمای مالی: چیزی که وقتی می‌خری نمی‌تونی ببینی، ولی وقتی می‌فروشی پشیمون می‌شی! چیه؟\n(جواب: سود شناور / نوسان!)",
   "🧩 معما: دو تا تریدر با هم شریک شدن، اولی ۱۰۰ دلار سود کرد دومی ۵۰ دلار ضرر؛ اسم این پرتفوی چیه؟\n(جواب: سود خالص ۵۰ دلاری با استرس ۱۵۰ دلاری! 😄)",
   "🧩 معما: چیزی که هرچی بزرگ‌تر باشه، ضررت هم بزرگ‌تره ولی همه دوستش دارن! چیه؟\n(جواب: اهرم / Leverage!)",
   "🧩 معما: کدوم کندل هم قرمزه هم سبز، هم امید داره هم ترس؟\n(جواب: کندل دوجی / Doji!)",
